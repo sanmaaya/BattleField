@@ -17,6 +17,7 @@ app.use(express.json()); // Body parser
 
 // Mount routes
 app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/hackathons', require('./routes/hackathonRoutes'));
 
 // Root Endpoint for checking API health
 app.get('/', (req, res) => {

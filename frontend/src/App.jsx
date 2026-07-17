@@ -5,6 +5,10 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
+import HackathonList from './pages/HackathonList';
+import HackathonDetails from './pages/HackathonDetails';
+import CreateHackathon from './pages/CreateHackathon';
+import ManageHackathons from './pages/ManageHackathons';
 
 function App() {
   return (
@@ -15,12 +19,42 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
 
+          {/* Public Hackathon catalog routes */}
+          <Route path="/hackathons" element={<HackathonList />} />
+          <Route path="/hackathons/:id" element={<HackathonDetails />} />
+
           {/* Protected Main routes */}
           <Route
             path="/"
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Organizer/Admin protected routes */}
+          <Route
+            path="/hackathons/new"
+            element={
+              <ProtectedRoute allowedRoles={['Organizer', 'Admin']}>
+                <CreateHackathon />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/hackathons/:id/edit"
+            element={
+              <ProtectedRoute allowedRoles={['Organizer', 'Admin']}>
+                <CreateHackathon />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/manage-hackathons"
+            element={
+              <ProtectedRoute allowedRoles={['Organizer', 'Admin']}>
+                <ManageHackathons />
               </ProtectedRoute>
             }
           />

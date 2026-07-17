@@ -1,4 +1,4 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const Dashboard = () => {
@@ -40,6 +40,23 @@ const Dashboard = () => {
           <p className="mt-2 text-slate-400 max-w-xl">
             You are logged into the platform as a <strong className="text-indigo-400 capitalize">{user?.role}</strong>. Here is where you will manage and participate in hackathons.
           </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              to="/hackathons"
+              className="rounded-lg bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition-all"
+            >
+              Browse Hackathons
+            </Link>
+            {(user?.role === 'Organizer' || user?.role === 'Admin') && (
+              <Link
+                to="/manage-hackathons"
+                className="rounded-lg bg-slate-800 hover:bg-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-200 border border-slate-750 transition-all"
+              >
+                Go to Organizer Console
+              </Link>
+            )}
+          </div>
 
           {/* User profile card details */}
           <div className="mt-8 border-t border-slate-800 pt-6">
