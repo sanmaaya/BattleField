@@ -1,12 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import API from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 const Landing = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [hackathons, setHackathons] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (user) {
+      navigate('/dashboard', { replace: true });
+      return;
+    }
+
     const fetchHackathons = async () => {
       try {
         const res = await API.get('/hackathons');
@@ -21,7 +29,8 @@ const Landing = () => {
       }
     };
     fetchHackathons();
-  }, []);
+  }, [user, navigate]);
+
 
   return (
     <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative">

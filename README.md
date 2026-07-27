@@ -12,15 +12,23 @@ Whether you are a developer looking to form a squad, an organizer hosting the ne
 This is the front lobby of the platform where visitors can see live tournament statuses, prize pools, active hacker stats, and browse featured hackathons.
 ![Futuristic Landing Page](./screenshots/landing.png)
 
-### 2. Digital Passport (Dashboard HUD)
+### 2. High-Tech Split Screen Login (Desktop View)
+Redesigned login and signup page containing a premium cybernetic agent avatar illustration on the left panel, and a clean, user-friendly form on the right.
+![Desktop Login Split](./screenshots/login_split.png)
+
+### 3. Fully Responsive Mobile Login
+On smaller screens/mobile devices, the artwork side is hidden, and the form dynamically adapts to fit full-width.
+![Mobile Login Responsive](./screenshots/login_mobile.png)
+
+### 4. Digital Passport (Dashboard HUD)
 Once authenticated, each user receives a custom retro-futuristic digital **Access Pass** showing their role classification, secure agent ID, coordinates, and system state.
 ![Dashboard Pass](./screenshots/dashboard_pass.png)
 
-### 3. Squad Workspace (Coordination Panel)
+### 5. Squad Workspace (Coordination Panel)
 Teammates can view their active squads, monitor member approvals, and copy the squad decrypt key to invite others.
 ![Squad Workspace](./screenshots/squad_workspace.png)
 
-### 4. Smart Validation (Squad Full Handling)
+### 6. Smart Validation (Squad Full Handling)
 The platform enforces strict safety rules: for example, if a team has reached its capacity, other users are blocked from joining to ensure fair play.
 ![Squad Capacity Blocked](./screenshots/squad_full_error.png)
 
