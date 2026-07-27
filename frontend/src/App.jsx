@@ -11,12 +11,16 @@ import CreateHackathon from './pages/CreateHackathon';
 import ManageHackathons from './pages/ManageHackathons';
 import JoinTeam from './pages/JoinTeam';
 import ManageTeam from './pages/ManageTeam';
+import Landing from './pages/Landing';
 
 function App() {
   return (
     <AuthProvider>
       <Router>
         <Routes>
+          {/* Public Landing route */}
+          <Route path="/" element={<Landing />} />
+
           {/* Public Authentication routes */}
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
@@ -27,7 +31,7 @@ function App() {
 
           {/* Protected Main routes */}
           <Route
-            path="/"
+            path="/dashboard"
             element={
               <ProtectedRoute>
                 <Dashboard />
@@ -84,5 +88,6 @@ function App() {
     </AuthProvider>
   );
 }
+
 
 export default App;

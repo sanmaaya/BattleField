@@ -24,7 +24,6 @@ const HackathonDetails = () => {
         setHackathon(response.data.data);
       }
 
-      // Fetch user's registered teams to check status if logged in
       if (user) {
         const teamsRes = await API.get('/teams/my');
         if (teamsRes.data.success) {
@@ -75,28 +74,27 @@ const HackathonDetails = () => {
 
   if (loading) {
     return (
-      <div className="flex h-screen w-screen flex-col items-center justify-center bg-[#0b0f19] text-white">
-        <div className="h-16 w-16 animate-spin rounded-full border-t-4 border-indigo-500 border-opacity-70"></div>
-        <p className="mt-4 text-slate-400 font-medium">Fetching hackathon specifications...</p>
+      <div className="flex h-screen w-screen flex-col items-center justify-center bg-[#03060f] text-white">
+        <div className="h-12 w-12 animate-spin rounded-full border-t-2 border-indigo-500"></div>
+        <p className="mt-4 text-slate-400 font-mono text-xs uppercase tracking-widest">FETCHING_CONFIG // HACKVERSE_SYSTEM</p>
       </div>
     );
   }
 
   if (error || !hackathon) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0b0f19] px-4 text-center text-white">
+      <div className="flex min-h-screen items-center justify-center bg-[#03060f] px-4 text-center text-white cyber-bg">
         <div className="rounded-xl border border-red-950 bg-red-950/20 p-8 max-w-md">
-          <h2 className="text-2xl font-bold text-red-400 mb-2">Error Loading Event</h2>
-          <p className="text-slate-400 mb-6">{error || 'Hackathon not found'}</p>
-          <Link to="/hackathons" className="rounded-lg bg-slate-800 hover:bg-slate-700 px-4 py-2 text-sm text-slate-200">
-            Back to Catalog
+          <h2 className="text-xl font-bold uppercase text-red-400 mb-2">Error Loading Event</h2>
+          <p className="text-slate-400 mb-6 font-mono text-xs">[ERROR] // {error || 'Hackathon not found'}</p>
+          <Link to="/hackathons" className="rounded-lg bg-slate-900 border border-white/10 px-4 py-2 text-xs font-bold text-slate-200">
+            Back to Arena
           </Link>
         </div>
       </div>
     );
   }
 
-  // Check if logged-in user is organizer
   const isOwner = user && (user._id === hackathon.organizer?._id || user.role === 'Admin');
 
   const formatDate = (dateStr) => {
@@ -105,34 +103,34 @@ const HackathonDetails = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-white">
+    <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative">
       {/* Top navigation */}
-      <nav className="border-b border-slate-800 bg-slate-900/50 backdrop-blur-md px-6 py-4 flex items-center justify-between">
-        <Link to="/hackathons" className="text-sm text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
-          ← Back to Catalog
+      <nav className="border-b border-white/5 bg-slate-950/40 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+        <Link to="/hackathons" className="text-xs text-indigo-400 hover:text-indigo-300 font-bold uppercase tracking-widest font-mono">
+          ← Back to Arena
         </Link>
         {isOwner && (
           <div className="flex gap-2">
             <button
               onClick={handleToggleRegistration}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-all ${
+              className={`rounded-xl px-3 py-2 text-xs font-bold font-mono border transition-all uppercase ${
                 hackathon.isRegistrationOpen
-                  ? 'border-orange-500/20 bg-orange-500/10 text-orange-400 hover:bg-orange-500/20'
-                  : 'border-green-500/20 bg-green-500/10 text-green-400 hover:bg-green-500/20'
+                  ? 'border-orange-500/20 bg-orange-500/10 text-orange-400'
+                  : 'border-green-500/20 bg-green-500/10 text-green-400'
               }`}
             >
-              {hackathon.isRegistrationOpen ? 'Close Registration' : 'Open Registration'}
+              {hackathon.isRegistrationOpen ? 'Close Reg' : 'Open Reg'}
             </button>
             <Link
               to={`/hackathons/${id}/edit`}
-              className="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition-all"
+              className="rounded-xl bg-slate-900 border border-white/10 px-3.5 py-2 text-xs font-bold font-mono text-slate-200 transition-all"
             >
               Edit Config
             </Link>
             <button
               onClick={handleDelete}
               disabled={isDeleting}
-              className="rounded-lg bg-red-650/15 border border-red-500/30 hover:bg-red-550/20 px-3.5 py-1.5 text-xs font-semibold text-red-400 transition-all disabled:opacity-50"
+              className="rounded-xl bg-red-650/15 border border-red-500/30 hover:bg-red-550/20 px-3.5 py-2 text-xs font-bold font-mono text-red-400 transition-all disabled:opacity-50"
             >
               {isDeleting ? 'Deleting...' : 'Delete'}
             </button>
@@ -142,24 +140,25 @@ const HackathonDetails = () => {
 
       {/* Main card */}
       <main className="max-w-4xl mx-auto px-6 py-12">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-8 backdrop-blur-xl shadow-2xl">
-          
+        <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-8 backdrop-blur-md shadow-2xl relative overflow-hidden">
+          <div className="scanline"></div>
+
           {/* Header */}
-          <div className="flex flex-col md:flex-row justify-between items-start gap-4 border-b border-slate-850 pb-6 mb-6">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-4 border-b border-white/5 pb-6 mb-8">
             <div>
-              <span className="text-xs font-bold text-indigo-400 capitalize px-2.5 py-0.5 rounded-full bg-indigo-500/10">
+              <span className="text-[10px] font-bold text-indigo-400 capitalize px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20 font-mono">
                 {hackathon.theme}
               </span>
-              <h1 className="text-3xl font-extrabold text-white mt-2 leading-tight">
+              <h1 className="text-3xl font-black uppercase text-white mt-3 tracking-tight">
                 {hackathon.title}
               </h1>
-              <p className="text-xs text-slate-500 mt-1">
-                Organized by <strong className="text-slate-400">{hackathon.organizer?.name}</strong> ({hackathon.organizer?.email})
+              <p className="text-xs text-slate-500 mt-2 font-mono uppercase tracking-widest">
+                Organized by <strong className="text-slate-400">{hackathon.organizer?.name}</strong> // {hackathon.organizer?.email}
               </p>
             </div>
             
-            <div className="flex flex-col items-end gap-2 self-stretch md:self-auto">
-              <span className={`text-xs font-bold px-3 py-1 rounded border capitalize ${
+            <div className="flex flex-col items-end gap-2 self-stretch md:self-auto font-mono text-xs">
+              <span className={`text-[10px] font-bold px-3 py-1 rounded border capitalize ${
                 hackathon.status === 'Ongoing'
                   ? 'border-green-500/30 bg-green-500/10 text-green-400'
                   : hackathon.status === 'Upcoming'
@@ -168,56 +167,56 @@ const HackathonDetails = () => {
               }`}>
                 {hackathon.status}
               </span>
-              <span className={`text-xs font-semibold ${hackathon.isRegistrationOpen ? 'text-green-400' : 'text-red-400'}`}>
-                {hackathon.isRegistrationOpen ? '● Registration Open' : '○ Registration Closed'}
+              <span className={`text-[10px] font-bold ${hackathon.isRegistrationOpen ? 'text-green-400' : 'text-red-400'}`}>
+                {hackathon.isRegistrationOpen ? '● REGISTRATION_OPEN' : '○ REGISTRATION_CLOSED'}
               </span>
             </div>
           </div>
 
           {/* Description */}
           <div className="space-y-4 mb-8">
-            <h2 className="text-lg font-bold text-slate-200 uppercase tracking-wider">About the Hackathon</h2>
-            <p className="text-sm text-slate-350 leading-relaxed whitespace-pre-wrap">
+            <h2 className="text-lg font-bold text-slate-200 uppercase tracking-widest font-mono">// ABOUT THE HACKATHON</h2>
+            <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">
               {hackathon.description}
             </p>
           </div>
 
           {/* Logistics grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-y border-slate-850 py-6 my-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-y border-white/5 py-8 my-8 font-mono text-xs">
             <div className="space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500">Key Dates</h3>
-              <div className="space-y-2.5 text-sm">
+              <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500">// KEY DATES</h3>
+              <div className="space-y-3">
                 <div>
-                  <span className="text-slate-450 block text-xs">Registration Deadline:</span>
-                  <span className="text-slate-300 font-semibold">{formatDate(hackathon.registrationDeadline)}</span>
+                  <span className="text-slate-500 block text-[10px]">REGISTRATION DEADLINE</span>
+                  <span className="text-slate-200 font-bold">{formatDate(hackathon.registrationDeadline)}</span>
                 </div>
                 <div>
-                  <span className="text-slate-455 block text-xs">Starts:</span>
-                  <span className="text-slate-300 font-semibold">{formatDate(hackathon.startDate)}</span>
+                  <span className="text-slate-500 block text-[10px]">EVENT STARTS</span>
+                  <span className="text-slate-200 font-bold">{formatDate(hackathon.startDate)}</span>
                 </div>
                 <div>
-                  <span className="text-slate-455 block text-xs">Ends:</span>
-                  <span className="text-slate-300 font-semibold">{formatDate(hackathon.endDate)}</span>
+                  <span className="text-slate-500 block text-[10px]">EVENT ENDS</span>
+                  <span className="text-slate-200 font-bold">{formatDate(hackathon.endDate)}</span>
                 </div>
               </div>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500">Event Info</h3>
-              <div className="space-y-2.5 text-sm">
+              <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500">// EVENT LOGISTICS</h3>
+              <div className="space-y-3">
                 <div>
-                  <span className="text-slate-455 block text-xs">Mode:</span>
-                  <span className="text-slate-300 font-semibold">{hackathon.mode}</span>
+                  <span className="text-slate-500 block text-[10px]">MODE</span>
+                  <span className="text-slate-200 font-bold">{hackathon.mode}</span>
                 </div>
                 {hackathon.mode === 'Offline' && (
                   <div>
-                    <span className="text-slate-455 block text-xs">Venue:</span>
-                    <span className="text-slate-300 font-semibold">{hackathon.location}</span>
+                    <span className="text-slate-500 block text-[10px]">VENUE</span>
+                    <span className="text-slate-200 font-bold">{hackathon.location}</span>
                   </div>
                 )}
                 <div>
-                  <span className="text-slate-455 block text-xs">Team Size Limits:</span>
-                  <span className="text-slate-300 font-semibold">{hackathon.minTeamSize} to {hackathon.maxTeamSize} Members</span>
+                  <span className="text-slate-500 block text-[10px]">TEAM SIZE LIMITS</span>
+                  <span className="text-slate-200 font-bold">{hackathon.minTeamSize} to {hackathon.maxTeamSize} Members</span>
                 </div>
               </div>
             </div>
@@ -225,10 +224,10 @@ const HackathonDetails = () => {
 
           {/* Judging Criteria */}
           <div className="mb-8">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Judging Criteria</h3>
-            <div className="flex flex-wrap gap-2">
+            <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4 font-mono">// JUDGING CRITERIA</h3>
+            <div className="flex flex-wrap gap-2.5">
               {hackathon.judgingCriteria?.map((criterion, index) => (
-                <span key={index} className="text-xs bg-slate-950 text-indigo-300 border border-indigo-950/40 rounded-lg px-3 py-1.5 font-medium">
+                <span key={index} className="text-xs bg-slate-900/50 text-indigo-300 border border-indigo-500/20 rounded-xl px-3 py-2 font-bold font-mono uppercase">
                   {criterion}
                 </span>
               ))}
@@ -236,26 +235,26 @@ const HackathonDetails = () => {
           </div>
 
           {/* Team Registration section */}
-          <div className="mt-8 pt-6 border-t border-slate-850">
+          <div className="mt-8 pt-6 border-t border-white/5">
             {user ? (
               (() => {
                 const registeredTeam = myTeams.find((t) => t.hackathon?._id === id);
 
                 if (registeredTeam) {
                   return (
-                    <div className="rounded-xl border border-indigo-950 bg-indigo-950/20 p-6 text-center">
-                      <p className="text-sm text-slate-350">
-                        You are registered for this hackathon as a member of team:
+                    <div className="rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-6 text-center font-mono">
+                      <p className="text-xs text-slate-400 uppercase tracking-widest">
+                        AGENT REGISTERED UNDER SQUAD:
                       </p>
-                      <p className="text-xl font-extrabold text-indigo-400 mt-1 mb-4">
+                      <p className="text-2xl font-black text-indigo-400 mt-2 mb-6 uppercase tracking-wider">
                         {registeredTeam.name}
                       </p>
-                      <div className="flex justify-center gap-2">
+                      <div className="flex justify-center">
                         <Link
                           to="/teams/my"
-                          className="rounded-lg bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-bold text-white shadow-lg transition-all"
+                          className="rounded-xl bg-gradient-to-r from-indigo-500 to-purple-650 px-6 py-3 text-xs font-bold text-white shadow-lg uppercase tracking-wider"
                         >
-                          Go to Team Workspace
+                          Access Team Workspace
                         </Link>
                       </div>
                     </div>
@@ -265,29 +264,28 @@ const HackathonDetails = () => {
                 if (!hackathon.isRegistrationOpen) {
                   return (
                     <button
-                      className="w-full flex items-center justify-center rounded-lg bg-slate-800 py-3 text-sm font-bold text-slate-500 border border-slate-850 cursor-not-allowed"
+                      className="w-full flex items-center justify-center rounded-xl bg-slate-900 border border-white/5 py-4 text-xs font-bold text-slate-500 font-mono uppercase tracking-widest cursor-not-allowed"
                       disabled
                     >
-                      Registration Closed
+                      [REGISTRATION_CLOSED]
                     </button>
                   );
                 }
 
-                // If not registered and registration is open: show options to create or join
                 return (
                   <div className="space-y-6">
-                    <div className="text-center">
-                      <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400">
-                        Register for Hackathon
+                    <div className="text-center font-mono">
+                      <h3 className="text-sm font-bold uppercase tracking-widest text-slate-350">
+                        // REGISTER_FOR_TOURNAMENT
                       </h3>
-                      <p className="text-xs text-slate-500 mt-1">
-                        Form a new team or input a teammate's code to enter this competition
+                      <p className="text-[10px] text-slate-500 uppercase tracking-wider mt-1">
+                        Form a new squad or input a code to join an active squad
                       </p>
                     </div>
 
                     {regError && (
-                      <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-400">
-                        {regError}
+                      <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-400 font-mono">
+                        [ERROR] // {regError}
                       </div>
                     )}
 
@@ -309,7 +307,6 @@ const HackathonDetails = () => {
                             });
                             if (res.data.success) {
                               setNewTeamName('');
-                              // Refresh details to rebuild dashboard
                               fetchHackathonDetails();
                             }
                           } catch (err) {
@@ -318,44 +315,44 @@ const HackathonDetails = () => {
                             setIsRegistering(false);
                           }
                         }}
-                        className="rounded-xl border border-slate-800 bg-slate-950/20 p-5 flex flex-col justify-between"
+                        className="rounded-xl border border-white/10 bg-slate-900/10 p-5 flex flex-col justify-between"
                       >
                         <div>
-                          <h4 className="text-sm font-bold text-slate-200 mb-1">Create a Team</h4>
-                          <p className="text-[11px] text-slate-500 mb-4 leading-relaxed">
-                            Start a new team as the leader and invite others to join using a code.
+                          <h4 className="text-sm font-bold text-slate-200 mb-1 uppercase font-mono tracking-wider">// CREATE SQUAD</h4>
+                          <p className="text-[10px] text-slate-500 mb-4 leading-relaxed font-mono uppercase tracking-wide">
+                            Start a new squad as the leader.
                           </p>
                           <input
                             type="text"
-                            placeholder="Enter team name..."
+                            placeholder="SQUAD NAME..."
                             value={newTeamName}
                             onChange={(e) => setNewTeamName(e.target.value)}
-                            className="w-full rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-2 text-xs text-white transition-all focus:border-indigo-500 focus:outline-none mb-3"
+                            className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-3 py-2.5 text-xs text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none mb-3 font-mono"
                             disabled={isRegistering}
                           />
                         </div>
                         <button
                           type="submit"
-                          className="w-full rounded-lg bg-indigo-650 hover:bg-indigo-500 py-2 text-xs font-bold text-white transition-all active:scale-[0.98]"
+                          className="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 py-3 text-xs font-bold text-white transition-all uppercase font-mono tracking-wider shadow-lg shadow-indigo-500/10"
                           disabled={isRegistering}
                         >
-                          {isRegistering ? 'Registering...' : 'Create Team & Register'}
+                          {isRegistering ? 'Registering...' : 'REGISTER_NEW_SQUAD'}
                         </button>
                       </form>
 
                       {/* Join Team Box */}
-                      <div className="rounded-xl border border-slate-800 bg-slate-950/20 p-5 flex flex-col justify-between">
+                      <div className="rounded-xl border border-white/10 bg-slate-900/10 p-5 flex flex-col justify-between font-mono">
                         <div>
-                          <h4 className="text-sm font-bold text-slate-200 mb-1">Join an Existing Team</h4>
-                          <p className="text-[11px] text-slate-500 mb-6 leading-relaxed">
-                            Have an invite code from your teammate? Input it to join their registered team.
+                          <h4 className="text-sm font-bold text-slate-200 mb-1 uppercase tracking-wider">// JOIN SQUAD</h4>
+                          <p className="text-[10px] text-slate-500 mb-6 leading-relaxed uppercase tracking-wide">
+                            Have an invite code from your squad leader?
                           </p>
                         </div>
                         <Link
                           to="/teams/join"
-                          className="w-full rounded-lg border border-indigo-555/30 hover:bg-indigo-600/10 text-center py-2 text-xs font-bold text-indigo-400 transition-all active:scale-[0.98]"
+                          className="w-full rounded-xl border border-indigo-500/30 hover:bg-indigo-550/10 text-center py-3 text-xs font-bold text-indigo-400 transition-all uppercase tracking-wider"
                         >
-                          Enter Invite Code
+                          ENTER_INVITE_CODE
                         </Link>
                       </div>
                     </div>
@@ -363,13 +360,13 @@ const HackathonDetails = () => {
                 );
               })()
             ) : (
-              <div className="text-center rounded-xl border border-slate-850 p-6">
-                <p className="text-sm text-slate-400 mb-4">Please log in to register for this hackathon.</p>
+              <div className="text-center rounded-xl border border-white/10 p-6 font-mono">
+                <p className="text-xs text-slate-400 uppercase tracking-widest mb-4">Please authenticate to register for this tournament.</p>
                 <Link
                   to="/login"
-                  className="rounded-lg bg-indigo-600 hover:bg-indigo-500 px-6 py-2.5 text-xs font-bold text-white shadow-lg transition-all"
+                  className="rounded-xl bg-gradient-to-r from-indigo-500 to-purple-650 px-6 py-3 text-xs font-bold text-white shadow-lg uppercase tracking-wider"
                 >
-                  Sign In to Continue
+                  Access Terminal
                 </Link>
               </div>
             )}
