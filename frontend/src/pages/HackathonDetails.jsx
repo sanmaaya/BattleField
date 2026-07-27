@@ -218,6 +218,12 @@ const HackathonDetails = () => {
                   <span className="text-slate-500 block text-[10px]">TEAM SIZE LIMITS</span>
                   <span className="text-slate-200 font-bold">{hackathon.minTeamSize} to {hackathon.maxTeamSize} Members</span>
                 </div>
+                <div>
+                  <span className="text-slate-500 block text-[10px]">ENTRY FEE</span>
+                  <span className={`font-bold ${hackathon.entryFee ? 'text-yellow-400' : 'text-green-400'}`}>
+                    {hackathon.entryFee ? `₹${hackathon.entryFee}` : 'FREE'}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -233,6 +239,26 @@ const HackathonDetails = () => {
               ))}
             </div>
           </div>
+
+          {/* Problem Statements */}
+          {hackathon.problemStatements?.length > 0 && (
+            <div className="mb-8">
+              <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4 font-mono">
+                // PROBLEM STATEMENTS
+                <span className="ml-3 text-[9px] text-indigo-400 border border-indigo-500/20 bg-indigo-500/5 px-2 py-0.5 rounded">
+                  {hackathon.problemAssignmentMode === 'Random' ? 'RANDOMLY ASSIGNED' : 'CHOOSE YOUR PROBLEM'}
+                </span>
+              </h3>
+              <div className="space-y-4">
+                {hackathon.problemStatements.map((ps, idx) => (
+                  <div key={idx} className="rounded-xl border border-white/10 bg-slate-950/30 p-5">
+                    <h4 className="font-bold text-slate-200 uppercase text-sm mb-2">{idx + 1}. {ps.title}</h4>
+                    {ps.description && <p className="text-xs text-slate-400 leading-relaxed">{ps.description}</p>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Team Registration section */}
           <div className="mt-8 pt-6 border-t border-white/5">

@@ -18,8 +18,11 @@ const CreateHackathon = () => {
     location: '',
     minTeamSize: 1,
     maxTeamSize: 4,
-    judgingCriteria: ''
+    judgingCriteria: '',
+    entryFee: 0,
+    problemAssignmentMode: 'Manual'
   });
+  const [problemStatements, setProblemStatements] = useState([{ title: '', description: '' }]);
 
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -52,8 +55,13 @@ const CreateHackathon = () => {
               location: hackathon.location || '',
               minTeamSize: hackathon.minTeamSize || 1,
               maxTeamSize: hackathon.maxTeamSize || 4,
-              judgingCriteria: hackathon.judgingCriteria?.join(', ') || ''
+              judgingCriteria: hackathon.judgingCriteria?.join(', ') || '',
+              entryFee: hackathon.entryFee || 0,
+              problemAssignmentMode: hackathon.problemAssignmentMode || 'Manual'
             });
+            if (hackathon.problemStatements?.length) {
+              setProblemStatements(hackathon.problemStatements);
+            }
           } else {
             setError('Could not fetch hackathon data');
           }
@@ -133,7 +141,10 @@ const CreateHackathon = () => {
       ...formData,
       minTeamSize: parseInt(formData.minTeamSize),
       maxTeamSize: parseInt(formData.maxTeamSize),
-      judgingCriteria: criteriaArray
+      entryFee: parseFloat(formData.entryFee) || 0,
+      judgingCriteria: criteriaArray,
+      problemStatements: problemStatements.filter(p => p.title.trim()),
+      isDraft: true // Always start as draft – organizer must pay to publish
     };
 
     try {
@@ -364,6 +375,83 @@ const CreateHackathon = () => {
                 Leave blank to use defaults (Innovation, Technical Complexity, UI/UX, Functionality, Scalability, Documentation, Presentation).
               </span>
             </div>
+          </div>
+
+          {/* ─── Entry Fee ─── */}
+          <div className="mt-6">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Entry Fee (₹) — Leave 0 for Free
+            </label>
+            <input
+              type="number"
+              name="entryFee"
+              value={formData.entryFee}
+              onChange={handleChange}
+              className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2 text-sm text-white transition-all focus:border-indigo-500 focus:outline-none"
+              min="0"
+              placeholder="0"
+            />
+          </div>
+
+          {/* ─── Problem Statements ─── */}
+          <div className="mt-6 space-y-4">
+            <div className="flex justify-between items-center">
+              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Problem Statements
+              </label>
+              <div className="flex gap-3 items-center">
+                <select
+                  name="problemAssignmentMode"
+                  value={formData.problemAssignmentMode}
+                  onChange={handleChange}
+                  className="text-xs rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-300 focus:outline-none focus:border-indigo-500"
+                >
+                  <option value="Manual">Option A: Participants Choose</option>
+                  <option value="Random">Option B: Random Assignment</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setProblemStatements(prev => [...prev, { title: '', description: '' }])}
+                  className="text-xs rounded-lg bg-indigo-500/10 border border-indigo-500/30 px-3 py-2 text-indigo-400 hover:bg-indigo-500/20 font-bold"
+                >
+                  + Add Problem
+                </button>
+              </div>
+            </div>
+            {problemStatements.map((ps, idx) => (
+              <div key={idx} className="border border-white/5 rounded-xl p-4 bg-slate-950/30 space-y-3 relative">
+                <div className="flex justify-between items-center">
+                  <span className="text-[10px] font-bold text-slate-500 uppercase">Problem {idx + 1}</span>
+                  {problemStatements.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setProblemStatements(prev => prev.filter((_, i) => i !== idx))}
+                      className="text-red-400 text-[10px] hover:text-red-300"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+                <input
+                  type="text"
+                  value={ps.title}
+                  onChange={e => setProblemStatements(prev => prev.map((p, i) => i === idx ? { ...p, title: e.target.value } : p))}
+                  placeholder="Problem Title (e.g. Rural Healthcare Access)"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                />
+                <textarea
+                  value={ps.description}
+                  onChange={e => setProblemStatements(prev => prev.map((p, i) => i === idx ? { ...p, description: e.target.value } : p))}
+                  placeholder="Detailed problem description..."
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                  rows="2"
+                ></textarea>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 text-[10px] text-yellow-400 font-mono">
+            ⚠ This hackathon will be saved as a DRAFT. Go to Organizer Console → Pay Publishing Fee to make it LIVE.
           </div>
 
           <button

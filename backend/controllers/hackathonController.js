@@ -17,7 +17,11 @@ exports.createHackathon = async (req, res) => {
       minTeamSize,
       maxTeamSize,
       judgingCriteria,
-      judges
+      judges,
+      entryFee,
+      problemStatements,
+      problemAssignmentMode,
+      isDraft
     } = req.body;
 
     // 1. Double check dates hierarchy validation
@@ -53,8 +57,13 @@ exports.createHackathon = async (req, res) => {
       maxTeamSize,
       judgingCriteria,
       judges,
+      entryFee: entryFee || 0,
+      problemStatements: problemStatements || [],
+      problemAssignmentMode: problemAssignmentMode || 'Manual',
+      isDraft: isDraft !== undefined ? isDraft : true,
       organizer: req.user.id // Captured from protect middleware
     });
+
 
     // 3. Save to database
     await hackathon.save();
@@ -111,10 +120,18 @@ exports.getHackathons = async (req, res) => {
       query.isRegistrationOpen = registration === 'open';
     }
 
-    // 3. Query records, sorted by closest upcoming start date
+    // 3. Only show published (non-draft) hackathons to public catalog
+    //    Organizer console fetches all (including drafts) via direct API calls
+    const showDrafts = req.query.includeDrafts === 'true';
+    if (!showDrafts) {
+      query.isDraft = { $ne: true };
+    }
+
+    // 4. Query records, sorted by closest upcoming start date
     const hackathons = await Hackathon.find(query)
-      .populate('organizer', 'name email')
+      .populate('organizer', 'name email organization')
       .sort({ startDate: 1 });
+
 
     return res.status(200).json({
       success: true,
@@ -315,3 +332,34 @@ exports.toggleRegistration = async (req, res) => {
     });
   }
 };
+
+// @desc    Simulate payment of platform publishing fee for a hackathon
+// @route   POST /api/hackathons/:id/pay-publishing-fee
+// @access  Private (Organizer, Admin)
+exports.payPublishingFee = async (req, res) => {
+  try {
+    const hackathon = await Hackathon.findById(req.params.id);
+
+    if (!hackathon) {
+      return res.status(404).json({ success: false, error: 'Hackathon event not found' });
+    }
+
+    if (hackathon.organizer.toString() !== req.user.id && req.user.role !== 'Admin') {
+      return res.status(403).json({ success: false, error: 'You do not own this hackathon draft' });
+    }
+
+    hackathon.publishingFeePaid = true;
+    hackathon.isDraft = false; // Moves it out of draft status so it goes live!
+    await hackathon.save();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Simulated platform publishing fee paid successfully. Your hackathon is now LIVE!',
+      data: hackathon
+    });
+  } catch (error) {
+    console.error('Pay Publishing Fee Error:', error);
+    return res.status(500).json({ success: false, error: 'Server error processing publishing fee payment' });
+  }
+};
+

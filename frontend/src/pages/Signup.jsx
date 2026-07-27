@@ -9,6 +9,9 @@ const Signup = () => {
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('Participant');
   const [bio, setBio] = useState('');
+  const [orgName, setOrgName] = useState('');
+  const [orgWebsite, setOrgWebsite] = useState('');
+  const [orgDescription, setOrgDescription] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -39,7 +42,8 @@ const Signup = () => {
     if (!validateForm()) return;
 
     setIsSubmitting(true);
-    const result = await register(name, email, password, role, bio);
+    const orgData = role === 'Organizer' ? { name: orgName, website: orgWebsite, description: orgDescription } : null;
+    const result = await register(name, email, password, role, bio, orgData);
     setIsSubmitting(false);
 
     if (result.success) {
@@ -181,6 +185,42 @@ const Signup = () => {
               <FaIdCard className="absolute left-3.5 top-4 text-slate-600 text-sm" />
             </div>
 
+            {/* ─── Organizer-only fields ─── */}
+            {role === 'Organizer' && (
+              <div className="space-y-4 border border-indigo-500/20 bg-indigo-500/5 rounded-xl p-4">
+                <p className="text-[10px] text-indigo-400 font-mono uppercase tracking-widest">// ORGANIZATION_PROFILE</p>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={orgName}
+                    onChange={e => setOrgName(e.target.value)}
+                    className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none font-mono"
+                    placeholder="Organization Name *"
+                    required={role === 'Organizer'}
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div className="relative">
+                  <input
+                    type="url"
+                    value={orgWebsite}
+                    onChange={e => setOrgWebsite(e.target.value)}
+                    className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none font-mono"
+                    placeholder="Website URL (https://...)"
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <textarea
+                  value={orgDescription}
+                  onChange={e => setOrgDescription(e.target.value)}
+                  className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none font-mono"
+                  placeholder="Tell us about your organization..."
+                  rows="2"
+                  disabled={isSubmitting}
+                />
+                <p className="text-[9px] text-yellow-400 font-mono">⚠ Your account will be reviewed by admin before you can create hackathons.</p>
+              </div>
+            )}
             {/* Sign Up Button */}
             <button
               type="submit"

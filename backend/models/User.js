@@ -31,9 +31,21 @@ const userSchema = new mongoose.Schema(
       enum: ['Admin', 'Organizer', 'Participant', 'Judge'],
       default: 'Participant'
     },
+    isApproved: {
+      type: Boolean,
+      default: false // Admin approval required for Organizers
+    },
     isBlocked: {
       type: Boolean,
       default: false
+    },
+    organization: {
+      name: { type: String, default: '' },
+      logo: { type: String, default: '' },
+      website: { type: String, default: '' },
+      linkedin: { type: String, default: '' },
+      description: { type: String, default: '' },
+      phone: { type: String, default: '' }
     },
     profile: {
       bio: { type: String, default: '' },
@@ -42,7 +54,13 @@ const userSchema = new mongoose.Schema(
       phoneNumber: { type: String, default: '' },
       linkedin: { type: String, default: '' },
       college: { type: String, default: '' },
-      avatar: { type: String, default: '' }
+      avatar: { type: String, default: '' },
+      resumeUrl: { type: String, default: '' },
+      portfolioUrl: { type: String, default: '' },
+      degree: { type: String, default: '' },
+      branch: { type: String, default: '' },
+      graduationYear: { type: Number },
+      experience: { type: String, default: '' }
     }
   },
   {

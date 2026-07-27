@@ -33,6 +33,14 @@ const teamSchema = new mongoose.Schema(
       type: String,
       enum: ['Pending', 'Approved', 'Rejected'],
       default: 'Pending'
+    },
+    problemStatement: {
+      type: String,
+      default: ''
+    },
+    entryFeePaid: {
+      type: Boolean,
+      default: false
     }
   },
   {

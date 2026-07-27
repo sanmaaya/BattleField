@@ -58,15 +58,25 @@ exports.createTeam = async (req, res) => {
       });
     }
 
-    // 4. Create team
+    // 4. Random assignment of problem statement if configured
+    let assignedProblem = '';
+    if (hackathon.problemAssignmentMode === 'Random' && hackathon.problemStatements?.length > 0) {
+      const randomIndex = Math.floor(Math.random() * hackathon.problemStatements.length);
+      assignedProblem = hackathon.problemStatements[randomIndex].title;
+    }
+
+    // 5. Create team
     const team = new Team({
       name,
       hackathon: hackathonId,
       leader: req.user.id,
-      members: [req.user.id]
+      members: [req.user.id],
+      problemStatement: assignedProblem,
+      entryFeePaid: hackathon.entryFee === 0 // Free hackathons are auto-paid
     });
 
     await team.save();
+
 
     return res.status(201).json({
       success: true,
@@ -325,3 +335,34 @@ exports.updateTeamStatus = async (req, res) => {
     });
   }
 };
+
+// @desc    Simulate entry fee payment for a team
+// @route   POST /api/teams/:id/pay-entry-fee
+// @access  Private (Participant)
+exports.payEntryFee = async (req, res) => {
+  try {
+    const team = await Team.findById(req.params.id);
+
+    if (!team) {
+      return res.status(404).json({ success: false, error: 'Team not found' });
+    }
+
+    if (team.leader.toString() !== req.user.id) {
+      return res.status(403).json({ success: false, error: 'Only the team leader can pay registration fees' });
+    }
+
+    team.entryFeePaid = true;
+    team.status = 'Approved'; // Pay-to-confirm auto approves registration
+    await team.save();
+
+    return res.status(200).json({
+      success: true,
+      message: 'Simulated team entry fee paid successfully. Registration Confirmed!',
+      data: team
+    });
+  } catch (error) {
+    console.error('Pay Entry Fee Error:', error);
+    return res.status(500).json({ success: false, error: 'Server error processing entry fee payment' });
+  }
+};
+

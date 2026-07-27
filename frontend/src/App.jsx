@@ -16,6 +16,8 @@ import SubmissionPage from './pages/SubmissionPage';
 import JudgeDashboard from './pages/JudgeDashboard';
 import Leaderboard from './pages/Leaderboard';
 import AdminDashboard from './pages/AdminDashboard';
+import ParticipantProfile from './pages/ParticipantProfile';
+
 
 function App() {
   return (
@@ -48,6 +50,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <JoinTeam />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <ParticipantProfile />
               </ProtectedRoute>
             }
           />

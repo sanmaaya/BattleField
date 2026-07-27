@@ -6,7 +6,8 @@ const generateToken = require('../utils/generateToken');
 // @access  Public
 exports.register = async (req, res) => {
   try {
-    const { name, email, password, role, profile } = req.body;
+    const { name, email, password, role, profile, organization } = req.body;
+
 
     // 1. Basic validation
     if (!name || !email || !password) {
@@ -25,9 +26,8 @@ exports.register = async (req, res) => {
       });
     }
 
-    // 3. Prevent self-promoting to Admin or Judge during public registration if appropriate,
-    // but allow for testing purposes. We'll support any role specified in the signup form.
     const userRole = role || 'Participant';
+    const isApproved = userRole !== 'Organizer'; // Participants and Judges are approved instantly
 
     // 4. Create the new user
     const user = await User.create({
@@ -35,8 +35,11 @@ exports.register = async (req, res) => {
       email,
       password,
       role: userRole,
+      isApproved,
+      organization: userRole === 'Organizer' ? organization : {},
       profile: profile || {}
     });
+
 
     // 5. Send response with JWT token
     return res.status(201).json({
@@ -100,6 +103,14 @@ exports.login = async (req, res) => {
         error: 'Your account has been suspended. Please contact the administrator.'
       });
     }
+
+    if (user.role === 'Organizer' && !user.isApproved) {
+      return res.status(403).json({
+        success: false,
+        error: 'Your organizer application is pending Administrator approval.'
+      });
+    }
+
 
     // 3. Verify password using schema method
     const isMatch = await user.comparePassword(password);
@@ -293,4 +304,29 @@ exports.getPlatformStats = async (req, res) => {
     return res.status(500).json({ success: false, error: 'Server error compiling dashboard analytics' });
   }
 };
+
+// @desc    Approve/Reject Organizer registration status (Admin only)
+// @route   PATCH /api/auth/users/:id/approve
+// @access  Private (Admin)
+exports.approveOrganizer = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
+
+    if (user.role !== 'Organizer') {
+      return res.status(400).json({ success: false, error: 'User is not an Organizer' });
+    }
+
+    user.isApproved = !user.isApproved;
+    await user.save();
+
+    return res.status(200).json({ success: true, data: user });
+  } catch (error) {
+    console.error('Approve Organizer Error:', error);
+    return res.status(500).json({ success: false, error: 'Server error updating organizer approval status' });
+  }
+};
+
 

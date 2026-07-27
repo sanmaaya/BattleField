@@ -34,15 +34,19 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   // Register user action
-  const registerUser = async (name, email, password, role, bio) => {
+  const registerUser = async (name, email, password, role, bio, organization) => {
     try {
-      const response = await API.post('/auth/register', {
+      const payload = {
         name,
         email,
         password,
         role,
         profile: { bio }
-      });
+      };
+      if (organization && organization.name) {
+        payload.organization = organization;
+      }
+      const response = await API.post('/auth/register', payload);
 
       if (response.data.success) {
         const { token, ...userData } = response.data.data;

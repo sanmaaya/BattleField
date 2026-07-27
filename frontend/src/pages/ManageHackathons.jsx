@@ -48,7 +48,7 @@ const ManageHackathons = () => {
   const fetchMyHackathons = async () => {
     setLoading(true);
     try {
-      const response = await API.get('/hackathons');
+      const response = await API.get('/hackathons?includeDrafts=true');
       if (response.data.success) {
         // Filter hackathons to only include ones organized by the current user (or all if admin)
         const myHackathons = response.data.data.filter(
@@ -62,6 +62,7 @@ const ManageHackathons = () => {
       setLoading(false);
     }
   };
+
 
   useEffect(() => {
     if (user) {
@@ -98,6 +99,22 @@ const ManageHackathons = () => {
       alert(err.response?.data?.error || 'Failed to delete hackathon');
     }
   };
+
+  const handlePayPublishingFee = async (id) => {
+    if (!window.confirm('Simulate paying the platform publishing fee to make this hackathon LIVE?')) return;
+    try {
+      const response = await API.post(`/hackathons/${id}/pay-publishing-fee`);
+      if (response.data.success) {
+        setHackathons(prev =>
+          prev.map(h => h._id === id ? { ...h, isDraft: false, publishingFeePaid: true } : h)
+        );
+        alert('Publishing fee paid! Your hackathon is now LIVE.');
+      }
+    } catch (err) {
+      alert(err.response?.data?.error || 'Failed to process publishing fee payment');
+    }
+  };
+
 
   return (
     <div className="min-h-screen bg-[#0b0f19] text-white">
@@ -184,15 +201,29 @@ const ManageHackathons = () => {
 
                     {/* Status badge */}
                     <td className="py-4 px-6">
-                      <span className={`text-[11px] font-bold px-2 py-0.5 border rounded capitalize ${
-                        h.status === 'Ongoing'
-                          ? 'border-green-500/20 bg-green-500/10 text-green-400'
-                          : h.status === 'Upcoming'
-                          ? 'border-blue-500/20 bg-blue-500/10 text-blue-400'
-                          : 'border-slate-500/20 bg-slate-500/10 text-slate-400'
-                      }`}>
-                        {h.status}
-                      </span>
+                      {h.isDraft ? (
+                        <div className="flex flex-col gap-1.5">
+                          <span className="text-[11px] font-bold px-2 py-0.5 border rounded capitalize border-yellow-500/20 bg-yellow-500/10 text-yellow-400">
+                            DRAFT
+                          </span>
+                          <button
+                            onClick={() => handlePayPublishingFee(h._id)}
+                            className="text-[10px] font-bold px-2 py-1 rounded transition-all border border-cyan-500/20 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20"
+                          >
+                            Pay & Publish →
+                          </button>
+                        </div>
+                      ) : (
+                        <span className={`text-[11px] font-bold px-2 py-0.5 border rounded capitalize ${
+                          h.status === 'Ongoing'
+                            ? 'border-green-500/20 bg-green-500/10 text-green-400'
+                            : h.status === 'Upcoming'
+                            ? 'border-blue-500/20 bg-blue-500/10 text-blue-400'
+                            : 'border-slate-500/20 bg-slate-500/10 text-slate-400'
+                        }`}>
+                          LIVE // {h.status}
+                        </span>
+                      )}
                     </td>
 
                     {/* Registration Toggle slider / switch */}

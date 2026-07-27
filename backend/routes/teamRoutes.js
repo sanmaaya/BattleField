@@ -6,7 +6,8 @@ const {
   leaveTeam,
   getMyTeams,
   getTeamsByHackathon,
-  updateTeamStatus
+  updateTeamStatus,
+  payEntryFee
 } = require('../controllers/teamController');
 const { protect } = require('../middleware/authMiddleware');
 
@@ -19,5 +20,7 @@ router.post('/:id/leave', leaveTeam);
 router.get('/my', getMyTeams);
 router.get('/hackathon/:hackathonId', getTeamsByHackathon);
 router.patch('/:id/status', updateTeamStatus);
+router.post('/:id/pay-entry-fee', payEntryFee);
 
 module.exports = router;
+

@@ -8,7 +8,8 @@ const {
   updateUserRole,
   toggleBlockUser,
   updateProfile,
-  getPlatformStats
+  getPlatformStats,
+  approveOrganizer
 } = require('../controllers/authController');
 const { protect, authorize } = require('../middleware/authMiddleware');
 
@@ -24,7 +25,9 @@ router.put('/profile', protect, updateProfile);
 router.get('/users', protect, authorize('Admin'), getAllUsers);
 router.patch('/users/:id/role', protect, authorize('Admin'), updateUserRole);
 router.patch('/users/:id/block', protect, authorize('Admin'), toggleBlockUser);
+router.patch('/users/:id/approve', protect, authorize('Admin'), approveOrganizer);
 router.get('/stats', protect, authorize('Admin'), getPlatformStats);
+
 
 module.exports = router;
 

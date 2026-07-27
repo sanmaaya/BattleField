@@ -53,6 +53,29 @@ const hackathonSchema = new mongoose.Schema(
       type: Boolean,
       default: true
     },
+    isDraft: {
+      type: Boolean,
+      default: true // Created as draft initially
+    },
+    publishingFeePaid: {
+      type: Boolean,
+      default: false // Set to true after platform fee payment
+    },
+    entryFee: {
+      type: Number,
+      default: 0 // Free by default, otherwise specified
+    },
+    problemStatements: [
+      {
+        title: { type: String, required: true },
+        description: { type: String, required: true }
+      }
+    ],
+    problemAssignmentMode: {
+      type: String,
+      enum: ['Manual', 'Random'],
+      default: 'Manual'
+    },
     minTeamSize: {
       type: Number,
       default: 1,
@@ -92,6 +115,7 @@ const hackathonSchema = new mongoose.Schema(
       enum: ['Upcoming', 'Ongoing', 'Completed'],
       default: 'Upcoming'
     }
+
   },
   {
     timestamps: true

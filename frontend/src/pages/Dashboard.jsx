@@ -241,19 +241,28 @@ const Dashboard = () => {
                     </div>
 
                     {/* Socials / External links */}
-                    <div className="flex gap-3 justify-center md:justify-start pt-2 border-t border-white/5">
-                      <a href={user?.profile?.github || '#'} className="p-2 rounded-lg bg-slate-900 border border-white/5 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all">
-                        <FaGithub className="text-sm" />
-                      </a>
-                      <a href={user?.profile?.linkedin || '#'} className="p-2 rounded-lg bg-slate-900 border border-white/5 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all">
-                        <FaLinkedin className="text-sm" />
-                      </a>
-                      <div className="p-2 rounded-lg bg-slate-900 border border-white/5 text-slate-400 flex items-center justify-center">
-                        <FaUniversity className="text-sm" />
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-white/5">
+                      <div className="flex gap-3">
+                        <a href={user?.profile?.github || '#'} target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-900 border border-white/5 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all">
+                          <FaGithub className="text-sm" />
+                        </a>
+                        <a href={user?.profile?.linkedin || '#'} target="_blank" rel="noreferrer" className="p-2 rounded-lg bg-slate-900 border border-white/5 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all">
+                          <FaLinkedin className="text-sm" />
+                        </a>
+                        <div className="p-2 rounded-lg bg-slate-900 border border-white/5 text-slate-400 flex items-center justify-center">
+                          <FaUniversity className="text-sm" />
+                        </div>
                       </div>
+                      <Link
+                        to="/profile"
+                        className="rounded-lg bg-indigo-650 hover:bg-indigo-600 px-3 py-1.5 text-[10px] font-bold text-white uppercase tracking-wider transition-all"
+                      >
+                        Edit Profile Portfolio
+                      </Link>
                     </div>
                   </div>
                 </div>
+
 
                 {/* Right Card: Secure Decrypt Terminal (inspired by payment card) */}
                 <div className="rounded-2xl border border-white/10 bg-slate-950/50 p-6 font-mono relative backdrop-blur-md overflow-hidden">
