@@ -31,11 +31,18 @@ const userSchema = new mongoose.Schema(
       enum: ['Admin', 'Organizer', 'Participant', 'Judge'],
       default: 'Participant'
     },
+    isBlocked: {
+      type: Boolean,
+      default: false
+    },
     profile: {
       bio: { type: String, default: '' },
       skills: [{ type: String }],
       github: { type: String, default: '' },
-      phoneNumber: { type: String, default: '' }
+      phoneNumber: { type: String, default: '' },
+      linkedin: { type: String, default: '' },
+      college: { type: String, default: '' },
+      avatar: { type: String, default: '' }
     }
   },
   {

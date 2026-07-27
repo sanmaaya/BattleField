@@ -94,6 +94,13 @@ exports.login = async (req, res) => {
       });
     }
 
+    if (user.isBlocked) {
+      return res.status(403).json({
+        success: false,
+        error: 'Your account has been suspended. Please contact the administrator.'
+      });
+    }
+
     // 3. Verify password using schema method
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
@@ -102,6 +109,7 @@ exports.login = async (req, res) => {
         error: 'Invalid credentials'
       });
     }
+
 
     // 4. Send response with JWT token
     return res.status(200).json({
@@ -152,3 +160,137 @@ exports.getMe = async (req, res) => {
     });
   }
 };
+
+// @desc    Get all users (Admin only)
+// @route   GET /api/auth/users
+// @access  Private (Admin)
+exports.getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find({});
+    return res.status(200).json({ success: true, data: users });
+  } catch (error) {
+    console.error('Get All Users Error:', error);
+    return res.status(500).json({ success: false, error: 'Server error fetching users list' });
+  }
+};
+
+// @desc    Update user role (Admin only)
+// @route   PATCH /api/auth/users/:id/role
+// @access  Private (Admin)
+exports.updateUserRole = async (req, res) => {
+  try {
+    const { role } = req.body;
+    if (!role || !['Admin', 'Organizer', 'Participant', 'Judge'].includes(role)) {
+      return res.status(400).json({ success: false, error: 'Please enter a valid role' });
+    }
+
+    const user = await User.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
+
+    user.role = role;
+    await user.save();
+
+    return res.status(200).json({ success: true, data: user });
+  } catch (error) {
+    console.error('Update Role Error:', error);
+    return res.status(500).json({ success: false, error: 'Server error updating user role' });
+  }
+};
+
+// @desc    Toggle block/unblock user (Admin only)
+// @route   PATCH /api/auth/users/:id/block
+// @access  Private (Admin)
+exports.toggleBlockUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
+
+    user.isBlocked = !user.isBlocked;
+    await user.save();
+
+    return res.status(200).json({ success: true, data: user });
+  } catch (error) {
+    console.error('Toggle Block User Error:', error);
+    return res.status(500).json({ success: false, error: 'Server error updating user status' });
+  }
+};
+
+// @desc    Update user profile fields
+// @route   PUT /api/auth/profile
+// @access  Private
+exports.updateProfile = async (req, res) => {
+  try {
+    const { name, bio, skills, github, phoneNumber, linkedin, college, avatar } = req.body;
+
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
+
+    user.name = name || user.name;
+    user.profile.bio = bio !== undefined ? bio : user.profile.bio;
+    user.profile.github = github !== undefined ? github : user.profile.github;
+    user.profile.phoneNumber = phoneNumber !== undefined ? phoneNumber : user.profile.phoneNumber;
+    user.profile.linkedin = linkedin !== undefined ? linkedin : user.profile.linkedin;
+    user.profile.college = college !== undefined ? college : user.profile.college;
+    user.profile.avatar = avatar !== undefined ? avatar : user.profile.avatar;
+
+    if (skills) {
+      user.profile.skills = Array.isArray(skills) ? skills : skills.split(',').map(s => s.trim());
+    }
+
+    await user.save();
+
+    return res.status(200).json({ success: true, data: user });
+  } catch (error) {
+    console.error('Update Profile Error:', error);
+    return res.status(500).json({ success: false, error: 'Server error updating profile' });
+  }
+};
+
+// @desc    Get complete platform statistics (Admin only)
+// @route   GET /api/auth/stats
+// @access  Private (Admin)
+exports.getPlatformStats = async (req, res) => {
+  try {
+    const User = require('../models/User');
+    const Hackathon = require('../models/Hackathon');
+    const Team = require('../models/Team');
+    const Submission = require('../models/Submission');
+    const Review = require('../models/Review');
+
+    const totalUsers = await User.countDocuments({});
+    const totalHackathons = await Hackathon.countDocuments({});
+    const totalTeams = await Team.countDocuments({});
+    const totalSubmissions = await Submission.countDocuments({});
+    const totalReviews = await Review.countDocuments({});
+
+    const pendingTeams = await Team.countDocuments({ status: 'Pending' });
+    const approvedTeams = await Team.countDocuments({ status: 'Approved' });
+    const rejectedTeams = await Team.countDocuments({ status: 'Rejected' });
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        totalUsers,
+        totalHackathons,
+        totalTeams,
+        totalSubmissions,
+        totalReviews,
+        teamsStats: {
+          pending: pendingTeams,
+          approved: approvedTeams,
+          rejected: rejectedTeams
+        }
+      }
+    });
+  } catch (error) {
+    console.error('Get Platform Stats Error:', error);
+    return res.status(500).json({ success: false, error: 'Server error compiling dashboard analytics' });
+  }
+};
+

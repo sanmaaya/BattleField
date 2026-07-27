@@ -12,6 +12,10 @@ import ManageHackathons from './pages/ManageHackathons';
 import JoinTeam from './pages/JoinTeam';
 import ManageTeam from './pages/ManageTeam';
 import Landing from './pages/Landing';
+import SubmissionPage from './pages/SubmissionPage';
+import JudgeDashboard from './pages/JudgeDashboard';
+import Leaderboard from './pages/Leaderboard';
+import AdminDashboard from './pages/AdminDashboard';
 
 function App() {
   return (
@@ -28,6 +32,7 @@ function App() {
           {/* Public Hackathon catalog routes */}
           <Route path="/hackathons" element={<HackathonList />} />
           <Route path="/hackathons/:id" element={<HackathonDetails />} />
+          <Route path="/leaderboard/:hackathonId" element={<Leaderboard />} />
 
           {/* Protected Main routes */}
           <Route
@@ -51,6 +56,34 @@ function App() {
             element={
               <ProtectedRoute>
                 <ManageTeam />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/submissions/:hackathonId"
+            element={
+              <ProtectedRoute allowedRoles={['Participant', 'Admin']}>
+                <SubmissionPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Judge protected routes */}
+          <Route
+            path="/judge"
+            element={
+              <ProtectedRoute allowedRoles={['Judge', 'Admin']}>
+                <JudgeDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Admin protected routes */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute allowedRoles={['Admin']}>
+                <AdminDashboard />
               </ProtectedRoute>
             }
           />
@@ -88,6 +121,7 @@ function App() {
     </AuthProvider>
   );
 }
+
 
 
 export default App;

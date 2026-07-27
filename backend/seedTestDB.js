@@ -8,6 +8,8 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 const User = require('./models/User');
 const Hackathon = require('./models/Hackathon');
 const Team = require('./models/Team');
+const Submission = require('./models/Submission');
+const Review = require('./models/Review');
 
 const seed = async () => {
   try {
@@ -17,18 +19,34 @@ const seed = async () => {
 
     // Clear existing data
     console.log('Clearing existing data...');
+    await Review.deleteMany({});
+    await Submission.deleteMany({});
     await Team.deleteMany({});
     await Hackathon.deleteMany({});
     await User.deleteMany({});
     console.log('Data cleared.');
 
-    // Create Organizer
+    // Create Users
     console.log('Seeding users...');
     const organizer = await User.create({
       name: 'Event Organizer',
       email: 'organizer@example.com',
       password: 'password123',
       role: 'Organizer'
+    });
+
+    const admin = await User.create({
+      name: 'Platform Administrator',
+      email: 'admin@example.com',
+      password: 'password123',
+      role: 'Admin'
+    });
+
+    const judge = await User.create({
+      name: 'Expert Judge',
+      email: 'judge@example.com',
+      password: 'password123',
+      role: 'Judge'
     });
 
     const alice = await User.create({
@@ -60,15 +78,44 @@ const seed = async () => {
       description: 'The ultimate battlefield for AI developers. Showcase your agents and deep learning pipelines.',
       theme: 'AI',
       startDate: new Date('2026-07-20T09:00:00Z'),
-      endDate: new Date('2026-07-25T18:00:00Z'),
-      registrationDeadline: new Date('2026-07-19T23:59:59Z'),
+      endDate: new Date('2026-08-25T18:00:00Z'), // Extend end date to allow submissions testing
+      registrationDeadline: new Date('2026-08-19T23:59:59Z'),
       mode: 'Online',
       organizer: organizer._id,
       minTeamSize: 1,
-      maxTeamSize: 2, // Limit team size to 2 to test capacity error handling
-      isRegistrationOpen: true
+      maxTeamSize: 2,
+      isRegistrationOpen: true,
+      judges: [judge._id] // Assign the judge
     });
     console.log('Hackathon seeded:', hackathon.title);
+
+    // Create a seed team for Alice and Bob
+    console.log('Seeding Team...');
+    const team = await Team.create({
+      name: 'Alpha Coders',
+      hackathon: hackathon._id,
+      leader: alice._id,
+      members: [alice._id, bob._id],
+      status: 'Approved'
+    });
+    console.log('Team seeded:', team.name);
+
+    // Create a seed project submission for Alpha Coders
+    console.log('Seeding Submission...');
+    const submission = await Submission.create({
+      projectName: 'Alpha HealthAI Agent',
+      problemStatement: 'Difficulty tracking health diagnostics locally in real-time.',
+      solution: 'A secure MERN-based LLM diagnostics coordinator dashboard.',
+      description: 'Full stack LLM coordinator using localized models and client pass profiles.',
+      githubUrl: 'https://github.com/sanmaaya/BattleField',
+      liveDemoUrl: 'https://battlefield.com',
+      techStack: ['React', 'Express', 'MongoDB', 'Tailwind', 'Recharts'],
+      team: team._id,
+      hackathon: hackathon._id,
+      submittedBy: alice._id,
+      status: 'Pending'
+    });
+    console.log('Submission seeded:', submission.projectName);
 
     console.log('Seeding complete. Exiting.');
     process.exit(0);

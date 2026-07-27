@@ -19,6 +19,9 @@ app.use(express.json()); // Body parser
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/hackathons', require('./routes/hackathonRoutes'));
 app.use('/api/teams', require('./routes/teamRoutes'));
+app.use('/api/submissions', require('./routes/submissionRoutes'));
+app.use('/api/reviews', require('./routes/reviewRoutes'));
+
 
 // Root Endpoint for checking API health
 app.get('/', (req, res) => {

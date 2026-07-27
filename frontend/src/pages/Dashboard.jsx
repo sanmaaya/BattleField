@@ -1,193 +1,452 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import API from '../services/api';
+import { 
+  FaUser, FaLaptopCode, FaCheckCircle, FaAward, FaCalendarAlt, FaEnvelope, 
+  FaSignOutAlt, FaSearch, FaGithub, FaLinkedin, FaUniversity, FaWallet, FaClock 
+} from 'react-icons/fa';
 
 const Dashboard = () => {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  
+  const [myTeams, setMyTeams] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
 
-  // Helper to generate a dummy hex ID based on user ID or email
+  // Tab state for sidebar
+  const [activeTab, setActiveTab] = useState('Profile');
+
+  useEffect(() => {
+    const fetchDashboardDetails = async () => {
+      try {
+        const teamsRes = await API.get('/teams/my');
+        if (teamsRes.data.success) {
+          setMyTeams(teamsRes.data.data);
+        }
+      } catch (err) {
+        console.error('Error fetching dashboard statistics:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    if (user) {
+      fetchDashboardDetails();
+    }
+  }, [user]);
+
   const generateAgentId = () => {
     if (!user?._id) return 'CP-8742-X';
     return `AGENT-${user._id.slice(-6).toUpperCase()}`;
   };
 
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/hackathons?search=${encodeURIComponent(searchQuery)}`);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative">
-      {/* Navbar */}
-      <nav className="border-b border-white/5 bg-slate-950/40 backdrop-blur-md px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link to="/" className="text-2xl font-black bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent tracking-widest font-mono">
-            HACKVERSE
-          </Link>
-          <span className="px-2 py-0.5 rounded text-[10px] bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-bold uppercase tracking-wider font-mono">
-            HUD_ACTIVE
-          </span>
-        </div>
-        <div className="flex items-center gap-6">
-          <Link to="/hackathons" className="text-sm font-semibold text-slate-300 hover:text-white transition-colors">
-            Browse Arena
-          </Link>
-          <button
-            onClick={logout}
-            className="rounded-lg bg-slate-900 border border-white/10 px-4 py-2 text-xs font-bold text-slate-200 transition-all hover:bg-slate-800"
-          >
-            Terminal Out
-          </button>
-        </div>
-      </nav>
+    <div className="min-h-screen bg-[#03060f] text-white flex cyber-bg grid-bg relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 blur-[130px] rounded-full pointer-events-none"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/10 blur-[130px] rounded-full pointer-events-none"></div>
 
-      {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-6 py-12">
+      {/* LEFT SIDEBAR (Inspired by structure image) */}
+      <aside className="w-64 border-r border-white/5 bg-slate-950/40 backdrop-blur-md flex flex-col justify-between p-6 z-15">
+        <div>
+          {/* Logo */}
+          <div className="mb-10 pl-2">
+            <span className="text-2xl font-black bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent tracking-widest font-mono">
+              SUCCESS
+            </span>
+            <span className="block text-[8px] text-slate-500 font-mono tracking-widest uppercase mt-1">OPERATOR_TERMINAL // v1.2.0</span>
+          </div>
+
+          {/* Navigation Menu */}
+          <nav className="space-y-1.5 font-mono">
+            <button
+              onClick={() => setActiveTab('Profile')}
+              className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-xs font-bold transition-all ${
+                activeTab === 'Profile'
+                  ? 'bg-gradient-to-r from-indigo-500 to-purple-650 text-white shadow-lg shadow-indigo-500/20'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <FaUser className="text-sm" />
+              <span>Profile HUD</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('Hackathons')}
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-bold transition-all ${
+                activeTab === 'Hackathons'
+                  ? 'bg-gradient-to-r from-indigo-500 to-purple-650 text-white shadow-lg shadow-indigo-500/20'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <span className="flex items-center gap-3.5">
+                <FaLaptopCode className="text-sm" />
+                <span>My Tournaments</span>
+              </span>
+              <span className="px-2 py-0.5 rounded text-[9px] bg-indigo-500/20 text-indigo-300 font-bold">
+                {myTeams.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('Completed')}
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-bold transition-all ${
+                activeTab === 'Completed'
+                  ? 'bg-gradient-to-r from-indigo-500 to-purple-650 text-white shadow-lg shadow-indigo-500/20'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <span className="flex items-center gap-3.5">
+                <FaCheckCircle className="text-sm" />
+                <span>Completed</span>
+              </span>
+              <span className="px-2 py-0.5 rounded text-[9px] bg-slate-900 text-slate-500 font-bold">
+                0
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('Achievements')}
+              className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-xs font-bold transition-all ${
+                activeTab === 'Achievements'
+                  ? 'bg-gradient-to-r from-indigo-500 to-purple-650 text-white shadow-lg shadow-indigo-500/20'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <FaAward className="text-sm" />
+              <span>Achievements</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('Schedule')}
+              className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-xs font-bold transition-all ${
+                activeTab === 'Schedule'
+                  ? 'bg-gradient-to-r from-indigo-500 to-purple-650 text-white shadow-lg shadow-indigo-500/20'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <FaCalendarAlt className="text-sm" />
+              <span>Schedule timeline</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('Messages')}
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-bold transition-all ${
+                activeTab === 'Messages'
+                  ? 'bg-gradient-to-r from-indigo-500 to-purple-650 text-white shadow-lg shadow-indigo-500/20'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <span className="flex items-center gap-3.5">
+                <FaEnvelope className="text-sm" />
+                <span>Notifications</span>
+              </span>
+              <span className="px-2 py-0.5 rounded text-[9px] bg-cyan-500/20 text-cyan-300 font-bold">
+                1
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        {/* Bottom Sidebar Action */}
+        <button
+          onClick={logout}
+          className="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-xs font-bold text-red-400 hover:bg-red-500/10 transition-all font-mono"
+        >
+          <FaSignOutAlt className="text-sm" />
+          <span>Exit HUD</span>
+        </button>
+      </aside>
+
+      {/* MAIN CONTENT AREA */}
+      <div className="flex-1 flex flex-col min-w-0 z-10 overflow-y-auto">
         
-        {/* Welcome Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        {/* Top Header */}
+        <header className="border-b border-white/5 bg-slate-950/20 px-8 py-5 flex items-center justify-between">
+          <h2 className="text-lg font-black uppercase font-mono tracking-wider">
+            {activeTab === 'Profile' && 'Profile HUD'}
+            {activeTab === 'Hackathons' && 'Registered Events'}
+            {activeTab === 'Completed' && 'Completed Tournaments'}
+            {activeTab === 'Achievements' && 'SQUAD Achievements'}
+            {activeTab === 'Schedule' && 'Scheduler Dashboard'}
+            {activeTab === 'Messages' && 'System Notifications'}
+          </h2>
+
+          <div className="flex items-center gap-6">
+            {/* Search Arena Form */}
+            <form onSubmit={handleSearchSubmit} className="relative hidden md:block">
+              <input
+                type="text"
+                placeholder="Search Arena..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="rounded-xl border border-white/10 bg-slate-900/30 pl-4 pr-10 py-2.5 text-xs text-white placeholder-slate-655 focus:outline-none focus:border-indigo-500 transition-all font-mono"
+              />
+              <button type="submit" className="absolute right-3 top-3 text-slate-500 hover:text-white">
+                <FaSearch className="text-xs" />
+              </button>
+            </form>
+          </div>
+        </header>
+
+        {/* Dashboard Panels Grid */}
+        <div className="p-8 space-y-8">
           
-          {/* Left / Center - Actions & Status (takes 2 columns) */}
-          <div className="lg:col-span-2 space-y-8">
-            <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-8 backdrop-blur-md relative overflow-hidden">
-              <div className="scanline"></div>
+          {activeTab === 'Profile' && (
+            <div className="space-y-8">
               
-              <h1 className="text-4xl font-black uppercase text-white leading-tight">
-                Welcome back, <br />
-                <span className="bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent neon-text-purple">
-                  {user?.name}
-                </span>
-              </h1>
-              
-              <p className="mt-4 text-slate-400 text-sm max-w-xl leading-relaxed">
-                You are authenticated as a classified <strong className="text-cyan-400 uppercase font-mono">{user?.role}</strong>. Access your console modules and active registrations below.
-              </p>
+              {/* Row 1: Profile card and Payment/Terminal parameters card */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                
+                {/* Profile Card (Center Large) */}
+                <div className="lg:col-span-2 rounded-2xl border border-white/10 bg-slate-950/50 p-6 flex flex-col md:flex-row items-center gap-6 relative overflow-hidden backdrop-blur-md">
+                  <div className="scanline"></div>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  to="/hackathons"
-                  className="rounded-xl bg-gradient-to-r from-indigo-500 to-purple-650 hover:brightness-110 px-6 py-3.5 text-xs font-bold text-white shadow-lg transition-all"
-                >
-                  Browse Hackathons
-                </Link>
-                <Link
-                  to="/teams/my"
-                  className="rounded-xl bg-slate-900 border border-white/10 hover:bg-slate-800 px-6 py-3.5 text-xs font-bold text-slate-200 transition-all"
-                >
-                  My Teams & Workspace
-                </Link>
-                {(user?.role === 'Organizer' || user?.role === 'Admin') && (
-                  <Link
-                    to="/manage-hackathons"
-                    className="rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:brightness-110 px-6 py-3.5 text-xs font-bold text-white shadow-lg transition-all"
-                  >
-                    Organizer Console
-                  </Link>
-                )}
+                  {/* Profile Image (inspired by circular layout) */}
+                  <div className="w-32 h-32 rounded-full border-2 border-indigo-500/30 overflow-hidden relative flex-shrink-0 flex items-center justify-center bg-slate-900 shadow-xl shadow-indigo-500/10">
+                    <span className="text-5xl">👤</span>
+                  </div>
+
+                  {/* Profile Details */}
+                  <div className="flex-1 space-y-4 font-mono text-xs text-center md:text-left">
+                    <div>
+                      <span className="text-[10px] text-slate-500 block">NAME</span>
+                      <h3 className="text-xl font-bold text-white uppercase tracking-wider">{user?.name}</h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <span className="text-[10px] text-slate-500 block">ROLE</span>
+                        <span className="text-cyan-400 font-bold uppercase">{user?.role}</span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-slate-500 block">COLLEGE</span>
+                        <span className="text-slate-350">{user?.profile?.college || 'Not Configured'}</span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-slate-500 block">EMAIL CLASSIFICATION</span>
+                        <span className="text-slate-350">{user?.email}</span>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-slate-500 block">AGENT ID</span>
+                        <span className="text-slate-350 font-bold">{generateAgentId()}</span>
+                      </div>
+                    </div>
+
+                    {/* Socials / External links */}
+                    <div className="flex gap-3 justify-center md:justify-start pt-2 border-t border-white/5">
+                      <a href={user?.profile?.github || '#'} className="p-2 rounded-lg bg-slate-900 border border-white/5 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all">
+                        <FaGithub className="text-sm" />
+                      </a>
+                      <a href={user?.profile?.linkedin || '#'} className="p-2 rounded-lg bg-slate-900 border border-white/5 hover:border-indigo-500/40 text-slate-400 hover:text-white transition-all">
+                        <FaLinkedin className="text-sm" />
+                      </a>
+                      <div className="p-2 rounded-lg bg-slate-900 border border-white/5 text-slate-400 flex items-center justify-center">
+                        <FaUniversity className="text-sm" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Card: Secure Decrypt Terminal (inspired by payment card) */}
+                <div className="rounded-2xl border border-white/10 bg-slate-950/50 p-6 font-mono relative backdrop-blur-md overflow-hidden">
+                  <div className="scanline"></div>
+
+                  <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-white/5 pb-3 mb-4 flex items-center gap-2">
+                    <FaWallet className="text-indigo-400" />
+                    <span>Secure Credentials</span>
+                  </h3>
+
+                  <div className="space-y-4">
+                    <div>
+                      <span className="text-[9px] text-slate-500 block">SYSTEM_ACCESS_KEY</span>
+                      <span className="text-sm font-bold text-slate-200 tracking-wider">SECURE-SSH-AUTH-OK</span>
+                    </div>
+
+                    <div>
+                      <span className="text-[9px] text-slate-500 block">PLATFORM_REVENUE</span>
+                      <span className="text-sm font-bold text-cyan-400">FREE ENTRY (verified)</span>
+                    </div>
+
+                    <div className="pt-2">
+                      <span className="text-[9px] text-slate-500 block mb-2">AUTH_STATUS</span>
+                      <span className="px-2.5 py-1 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-[10px] font-bold block text-center uppercase tracking-widest">
+                        CONNECTED_SECURE
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Row 2: Tournaments Timeline stepper & System specs card */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                
+                {/* Stepper timeline: Registered hackathons */}
+                <div className="lg:col-span-2 rounded-2xl border border-white/10 bg-slate-950/50 p-6 backdrop-blur-md relative overflow-hidden">
+                  <div className="scanline"></div>
+
+                  <h3 className="text-sm font-bold text-slate-350 uppercase tracking-widest border-b border-white/5 pb-3 mb-6 font-mono">
+                    My Registered Hackathons
+                  </h3>
+
+                  {loading ? (
+                    <div className="flex justify-center py-10">
+                      <div className="h-8 w-8 animate-spin rounded-full border-t-2 border-indigo-500"></div>
+                    </div>
+                  ) : myTeams.length === 0 ? (
+                    <div className="text-center py-12 text-slate-500 font-mono text-xs">
+                      YOU ARE NOT REGISTERED FOR ANY COMPETITIONS
+                    </div>
+                  ) : (
+                    <div className="relative border-l-2 border-white/5 ml-4 space-y-8 py-2">
+                      {myTeams.map((t, idx) => (
+                        <div key={t._id} className="relative pl-8 font-mono text-xs">
+                          {/* Dot step indicator */}
+                          <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-950 border-2 border-indigo-500 flex items-center justify-center">
+                            <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></div>
+                          </div>
+
+                          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-900/10 border border-white/5 rounded-xl p-4">
+                            <div>
+                              <span className="text-[9px] text-indigo-400 font-bold tracking-widest block uppercase">{t.hackathon?.theme}</span>
+                              <h4 className="text-sm font-bold text-slate-200 uppercase mt-0.5">{t.hackathon?.title}</h4>
+                              <p className="text-[10px] text-slate-500 uppercase mt-1">Squad: <span className="text-slate-300 font-bold">{t.name}</span> // Limit: {t.hackathon?.maxTeamSize} members</p>
+                            </div>
+
+                            <div className="flex gap-2 items-center">
+                              <span className="px-2 py-0.5 rounded text-[9px] bg-green-500/10 border border-green-500/20 text-green-400 uppercase font-bold">
+                                {t.status === 'Approved' ? 'Registered' : t.status}
+                              </span>
+                              <Link
+                                to={`/submissions/${t.hackathon?._id}`}
+                                className="rounded-lg bg-indigo-650 hover:bg-indigo-600 px-3 py-1.5 text-[10px] font-bold text-white uppercase tracking-wider transition-all"
+                              >
+                                Submit Code
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Right Side Info Box: Success Premium HUD (inspired by premium card) */}
+                <div className="rounded-2xl border border-white/10 bg-slate-900/20 p-6 font-mono text-xs relative overflow-hidden">
+                  <div className="scanline"></div>
+
+                  <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider mb-4">// System Information</h3>
+                  
+                  <ul className="space-y-3 text-slate-400 pl-1 leading-relaxed">
+                    <li className="flex items-start gap-2">
+                      <span className="text-cyan-400">⚡</span>
+                      <span>Compile dashboard stats automatically from MongoDB instances</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-cyan-400">⚡</span>
+                      <span>Assign and submit evaluations using Judge sliders</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-cyan-400">⚡</span>
+                      <span>Automated E2E Gold, Silver, and Bronze classifications</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-cyan-400">⚡</span>
+                      <span>Symmetric invite key validation for capacity check parameters</span>
+                    </li>
+                  </ul>
+
+                  <button className="w-full mt-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-650 text-white font-bold uppercase tracking-widest text-[10px] shadow-lg shadow-indigo-500/20 hover:brightness-110 active:scale-[0.98] transition-all">
+                    System Active
+                  </button>
+                </div>
+
+              </div>
+
+            </div>
+          )}
+
+          {activeTab === 'Hackathons' && (
+            <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-6 font-mono text-xs">
+              <h3 className="text-sm font-bold text-slate-350 uppercase mb-4 tracking-wider">// Active Squad Members Lists</h3>
+              <div className="space-y-6">
+                {myTeams.map((t) => (
+                  <div key={t._id} className="border border-white/5 rounded-xl p-6 bg-slate-900/10">
+                    <div className="flex justify-between items-center border-b border-white/5 pb-3 mb-4">
+                      <div>
+                        <h4 className="text-base font-bold text-slate-200 uppercase">{t.name}</h4>
+                        <span className="text-[10px] text-indigo-400 block mt-0.5">Tournament: {t.hackathon?.title}</span>
+                      </div>
+                      <span className="text-xs text-indigo-300 font-mono font-bold tracking-widest">KEY: {t.inviteCode}</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {t.members?.map((member) => (
+                        <div key={member._id} className="rounded-xl border border-white/5 bg-slate-950/60 p-4 flex justify-between items-center">
+                          <div>
+                            <span className="font-bold text-slate-300 uppercase block">{member.name}</span>
+                            <span className="text-[10px] text-slate-500">{member.email}</span>
+                          </div>
+                          {t.leader?._id === member._id ? (
+                            <span className="text-[9px] bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 font-bold px-2 py-0.5 rounded">LEADER</span>
+                          ) : (
+                            <span className="text-[9px] bg-slate-900 text-slate-500 px-2 py-0.5 rounded border border-white/5">MEMBER</span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
+          )}
 
-            {/* Quick Stats Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-xl border border-white/5 bg-slate-900/10 p-6">
-                <h3 className="font-bold text-slate-350 uppercase text-xs tracking-wider mb-2 font-mono">// ARENA ACCESS</h3>
-                <p className="text-xs text-slate-450 leading-relaxed">
-                  Explore active registration streams, check team code validation, and coordinate team submissions for active hackathons.
+          {activeTab === 'Completed' && (
+            <div className="text-center py-20 border border-dashed border-white/10 rounded-2xl bg-slate-950/40 font-mono text-xs text-slate-500">
+              NO COMPLETED TOURNAMENTS RECORDED
+            </div>
+          )}
+
+          {activeTab === 'Achievements' && (
+            <div className="text-center py-20 border border-dashed border-white/10 rounded-2xl bg-slate-950/40 font-mono text-xs text-slate-500">
+              NO SPECIAL SQUAD BADGES ASSIGNED YET
+            </div>
+          )}
+
+          {activeTab === 'Schedule' && (
+            <div className="text-center py-20 border border-dashed border-white/10 rounded-2xl bg-slate-950/40 font-mono text-xs text-slate-500">
+              SCHEDULE TIMELINE IS EMPTY FOR THE CURRENT SEMESTER
+            </div>
+          )}
+
+          {activeTab === 'Messages' && (
+            <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-6 font-mono text-xs relative overflow-hidden">
+              <div className="scanline"></div>
+              <h3 className="text-sm font-bold text-slate-350 uppercase mb-4 tracking-wider">// SYSTEM NOTIFICATIONS (1)</h3>
+              <div className="border border-white/5 rounded-xl p-4 bg-indigo-500/5">
+                <div className="flex justify-between items-center text-[10px] text-indigo-400 font-bold">
+                  <span>SYSTEM MESSAGE // BROADCAST</span>
+                  <span>14:48:46</span>
+                </div>
+                <p className="text-slate-300 mt-2 leading-relaxed">
+                  Welcome to Battlefield HackVerse v1.2.0! Your access passport has been generated successfully. Verify your invite codes in the coordination board.
                 </p>
               </div>
-              <div className="rounded-xl border border-white/5 bg-slate-900/10 p-6">
-                <h3 className="font-bold text-slate-350 uppercase text-xs tracking-wider mb-2 font-mono">// PROTOCOL UPDATE</h3>
-                <p className="text-xs text-slate-455 leading-relaxed">
-                  Version 1.2.0 deployed. All active invite codes are securely encrypted. Max capacity check validation is online.
-                </p>
-              </div>
             </div>
-          </div>
-
-          {/* Right Column - Dedicated digital pass (inspired by OSHIMA commander card) */}
-          <div className="space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 font-mono pl-1">
-              // AGENT PASS IDENTIFICATION
-            </h2>
-            
-            {/* OSHIMA Style Pass */}
-            <div className="oshima-card rounded-xl p-5 relative">
-              <div className="scanline"></div>
-              
-              {/* Card Header */}
-              <div className="flex justify-between items-center border-b border-[#333] pb-3 mb-4 text-xs font-bold tracking-widest">
-                <span>▲ HACKVERSE PASS</span>
-                <div className="flex gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/40"></span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/40"></span>
-                </div>
-              </div>
-
-              {/* Pass Main Grid */}
-              <div className="grid grid-cols-3 gap-4">
-                
-                {/* Profile Photo (Retro scan frame) */}
-                <div className="col-span-1 border border-[#333] bg-[#111] aspect-[3/4] flex flex-col items-center justify-center relative overflow-hidden">
-                  <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,transparent_40%,#000_100%)]"></div>
-                  
-                  {/* ASCII placeholder avatar */}
-                  <span className="text-2xl font-bold opacity-30 select-none">👤</span>
-                  <span className="text-[7px] text-[#555] mt-2 font-bold tracking-widest">AGENT_IMG</span>
-                  
-                  {/* Retro border corners */}
-                  <div className="absolute top-1 left-1 w-1.5 h-1.5 border-t border-l border-[#555]"></div>
-                  <div className="absolute top-1 right-1 w-1.5 h-1.5 border-t border-r border-[#555]"></div>
-                  <div className="absolute bottom-1 left-1 w-1.5 h-1.5 border-b border-l border-[#555]"></div>
-                  <div className="absolute bottom-1 right-1 w-1.5 h-1.5 border-b border-r border-[#555]"></div>
-                </div>
-
-                {/* Agent Credentials */}
-                <div className="col-span-2 space-y-2 text-[10px] leading-tight">
-                  <div>
-                    <span className="text-[#555] block font-bold">NAME</span>
-                    <span className="text-white font-bold text-sm tracking-wide uppercase">{user?.name}</span>
-                  </div>
-                  <div>
-                    <span className="text-[#555] block font-bold">CLASSIFICATION</span>
-                    <span className="text-white font-bold bg-white text-black px-1 uppercase tracking-widest text-[9px] inline-block mt-0.5">
-                      {user?.role === 'Participant' ? 'HACKER' : user?.role || 'AGENT'}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-[#555] block font-bold">AGENT_ID</span>
-                    <span className="text-white font-bold">{generateAgentId()}</span>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Hexagon Honeycomb grid & Numbers section */}
-              <div className="mt-6 border-t border-[#333] pt-4 grid grid-cols-2 gap-4 items-center">
-                
-                {/* Hexagons */}
-                <div className="flex gap-1 justify-start">
-                  <span className="text-[#888] text-base">⬢</span>
-                  <span className="text-[#555] text-base">⬢</span>
-                  <span className="text-[#333] text-base">⬢</span>
-                  <span className="text-[#888] text-base">⬢</span>
-                  <span className="text-[#555] text-base">⬢</span>
-                </div>
-
-                {/* Retro coordinates / keys */}
-                <div className="text-right text-[11px] font-bold text-slate-200 tracking-wider">
-                  33 74 17 90
-                </div>
-
-              </div>
-
-              {/* Footer */}
-              <div className="mt-5 pt-3 border-t border-[#333] flex justify-between items-center text-[7px] text-[#555] tracking-widest font-bold">
-                <span>SECURE_ID // TERMINAL_ACTIVE</span>
-                <span>0 1 2 3 4 5 6 7</span>
-              </div>
-
-            </div>
-          </div>
+          )}
 
         </div>
 
-      </main>
+      </div>
+
     </div>
   );
 };
