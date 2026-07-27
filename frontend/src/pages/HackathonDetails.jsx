@@ -12,12 +12,24 @@ const HackathonDetails = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [myTeams, setMyTeams] = useState([]);
+  const [newTeamName, setNewTeamName] = useState('');
+  const [isRegistering, setIsRegistering] = useState(false);
+  const [regError, setRegError] = useState('');
 
   const fetchHackathonDetails = async () => {
     try {
       const response = await API.get(`/hackathons/${id}`);
       if (response.data.success) {
         setHackathon(response.data.data);
+      }
+
+      // Fetch user's registered teams to check status if logged in
+      if (user) {
+        const teamsRes = await API.get('/teams/my');
+        if (teamsRes.data.success) {
+          setMyTeams(teamsRes.data.data);
+        }
       }
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to retrieve hackathon details');
@@ -28,7 +40,7 @@ const HackathonDetails = () => {
 
   useEffect(() => {
     fetchHackathonDetails();
-  }, [id]);
+  }, [id, user]);
 
   const handleToggleRegistration = async () => {
     try {
@@ -223,22 +235,143 @@ const HackathonDetails = () => {
             </div>
           </div>
 
-          {/* Submit registration placeholder */}
-          <div className="mt-8 pt-4">
-            {hackathon.isRegistrationOpen ? (
-              <button
-                className="w-full flex items-center justify-center rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 hover:brightness-110 py-3 text-sm font-bold text-white shadow-xl active:scale-[0.99] transition-all"
-                onClick={() => alert('Team Registration features will be unlocked in Phase 3! Stay tuned.')}
-              >
-                Register For This Hackathon
-              </button>
+          {/* Team Registration section */}
+          <div className="mt-8 pt-6 border-t border-slate-850">
+            {user ? (
+              (() => {
+                const registeredTeam = myTeams.find((t) => t.hackathon?._id === id);
+
+                if (registeredTeam) {
+                  return (
+                    <div className="rounded-xl border border-indigo-950 bg-indigo-950/20 p-6 text-center">
+                      <p className="text-sm text-slate-350">
+                        You are registered for this hackathon as a member of team:
+                      </p>
+                      <p className="text-xl font-extrabold text-indigo-400 mt-1 mb-4">
+                        {registeredTeam.name}
+                      </p>
+                      <div className="flex justify-center gap-2">
+                        <Link
+                          to="/teams/my"
+                          className="rounded-lg bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-bold text-white shadow-lg transition-all"
+                        >
+                          Go to Team Workspace
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                }
+
+                if (!hackathon.isRegistrationOpen) {
+                  return (
+                    <button
+                      className="w-full flex items-center justify-center rounded-lg bg-slate-800 py-3 text-sm font-bold text-slate-500 border border-slate-850 cursor-not-allowed"
+                      disabled
+                    >
+                      Registration Closed
+                    </button>
+                  );
+                }
+
+                // If not registered and registration is open: show options to create or join
+                return (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+                        Register for Hackathon
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-1">
+                        Form a new team or input a teammate's code to enter this competition
+                      </p>
+                    </div>
+
+                    {regError && (
+                      <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-400">
+                        {regError}
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Create Team Form */}
+                      <form
+                        onSubmit={async (e) => {
+                          e.preventDefault();
+                          setRegError('');
+                          if (!newTeamName.trim()) {
+                            setRegError('Please enter a team name');
+                            return;
+                          }
+                          setIsRegistering(true);
+                          try {
+                            const res = await API.post('/teams', {
+                              name: newTeamName,
+                              hackathonId: id
+                            });
+                            if (res.data.success) {
+                              setNewTeamName('');
+                              // Refresh details to rebuild dashboard
+                              fetchHackathonDetails();
+                            }
+                          } catch (err) {
+                            setRegError(err.response?.data?.error || 'Registration failed');
+                          } finally {
+                            setIsRegistering(false);
+                          }
+                        }}
+                        className="rounded-xl border border-slate-800 bg-slate-950/20 p-5 flex flex-col justify-between"
+                      >
+                        <div>
+                          <h4 className="text-sm font-bold text-slate-200 mb-1">Create a Team</h4>
+                          <p className="text-[11px] text-slate-500 mb-4 leading-relaxed">
+                            Start a new team as the leader and invite others to join using a code.
+                          </p>
+                          <input
+                            type="text"
+                            placeholder="Enter team name..."
+                            value={newTeamName}
+                            onChange={(e) => setNewTeamName(e.target.value)}
+                            className="w-full rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-2 text-xs text-white transition-all focus:border-indigo-500 focus:outline-none mb-3"
+                            disabled={isRegistering}
+                          />
+                        </div>
+                        <button
+                          type="submit"
+                          className="w-full rounded-lg bg-indigo-650 hover:bg-indigo-500 py-2 text-xs font-bold text-white transition-all active:scale-[0.98]"
+                          disabled={isRegistering}
+                        >
+                          {isRegistering ? 'Registering...' : 'Create Team & Register'}
+                        </button>
+                      </form>
+
+                      {/* Join Team Box */}
+                      <div className="rounded-xl border border-slate-800 bg-slate-950/20 p-5 flex flex-col justify-between">
+                        <div>
+                          <h4 className="text-sm font-bold text-slate-200 mb-1">Join an Existing Team</h4>
+                          <p className="text-[11px] text-slate-500 mb-6 leading-relaxed">
+                            Have an invite code from your teammate? Input it to join their registered team.
+                          </p>
+                        </div>
+                        <Link
+                          to="/teams/join"
+                          className="w-full rounded-lg border border-indigo-555/30 hover:bg-indigo-600/10 text-center py-2 text-xs font-bold text-indigo-400 transition-all active:scale-[0.98]"
+                        >
+                          Enter Invite Code
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()
             ) : (
-              <button
-                className="w-full flex items-center justify-center rounded-lg bg-slate-800 py-3 text-sm font-bold text-slate-550 border border-slate-850 cursor-not-allowed"
-                disabled
-              >
-                Registration Closed
-              </button>
+              <div className="text-center rounded-xl border border-slate-850 p-6">
+                <p className="text-sm text-slate-400 mb-4">Please log in to register for this hackathon.</p>
+                <Link
+                  to="/login"
+                  className="rounded-lg bg-indigo-600 hover:bg-indigo-500 px-6 py-2.5 text-xs font-bold text-white shadow-lg transition-all"
+                >
+                  Sign In to Continue
+                </Link>
+              </div>
             )}
           </div>
 

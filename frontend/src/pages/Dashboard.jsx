@@ -48,6 +48,12 @@ const Dashboard = () => {
             >
               Browse Hackathons
             </Link>
+            <Link
+              to="/teams/my"
+              className="rounded-lg bg-slate-800 hover:bg-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-200 border border-slate-750 transition-all"
+            >
+              My Teams & Projects
+            </Link>
             {(user?.role === 'Organizer' || user?.role === 'Admin') && (
               <Link
                 to="/manage-hackathons"

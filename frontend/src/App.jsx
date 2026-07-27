@@ -9,6 +9,8 @@ import HackathonList from './pages/HackathonList';
 import HackathonDetails from './pages/HackathonDetails';
 import CreateHackathon from './pages/CreateHackathon';
 import ManageHackathons from './pages/ManageHackathons';
+import JoinTeam from './pages/JoinTeam';
+import ManageTeam from './pages/ManageTeam';
 
 function App() {
   return (
@@ -29,6 +31,22 @@ function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/teams/join"
+            element={
+              <ProtectedRoute>
+                <JoinTeam />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/teams/my"
+            element={
+              <ProtectedRoute>
+                <ManageTeam />
               </ProtectedRoute>
             }
           />

@@ -8,6 +8,42 @@ const ManageHackathons = () => {
   const [hackathons, setHackathons] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [selectedHackathon, setSelectedHackathon] = useState(null);
+  const [teams, setTeams] = useState([]);
+  const [loadingTeams, setLoadingTeams] = useState(false);
+
+  const fetchTeams = async (hackathonId) => {
+    setLoadingTeams(true);
+    try {
+      const response = await API.get(`/teams/hackathon/${hackathonId}`);
+      if (response.data.success) {
+        setTeams(response.data.data);
+      }
+    } catch (err) {
+      alert(err.response?.data?.error || 'Failed to fetch teams');
+    } finally {
+      setLoadingTeams(false);
+    }
+  };
+
+  useEffect(() => {
+    if (selectedHackathon) {
+      fetchTeams(selectedHackathon._id);
+    }
+  }, [selectedHackathon]);
+
+  const handleUpdateTeamStatus = async (teamId, status) => {
+    try {
+      const response = await API.patch(`/teams/${teamId}/status`, { status });
+      if (response.data.success) {
+        setTeams((prev) =>
+          prev.map((t) => (t._id === teamId ? { ...t, status: response.data.data.status } : t))
+        );
+      }
+    } catch (err) {
+      alert(err.response?.data?.error || 'Failed to update registration status');
+    }
+  };
 
   const fetchMyHackathons = async () => {
     setLoading(true);
@@ -181,7 +217,17 @@ const ManageHackathons = () => {
 
                     {/* Action buttons */}
                     <td className="py-4 px-6 text-right">
-                      <div className="flex justify-end gap-2">
+                      <div className="flex justify-end flex-wrap gap-2">
+                        <button
+                          onClick={() => setSelectedHackathon(h)}
+                          className={`rounded px-2.5 py-1.5 text-xs font-semibold transition-all ${
+                            selectedHackathon?._id === h._id
+                              ? 'bg-indigo-600 text-white'
+                              : 'bg-indigo-950/40 hover:bg-indigo-900/60 text-indigo-300'
+                          }`}
+                        >
+                          Registrants
+                        </button>
                         <Link
                           to={`/hackathons/${h._id}`}
                           className="rounded bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 text-xs text-slate-200 font-semibold"
@@ -206,6 +252,97 @@ const ManageHackathons = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+
+        {/* Selected Hackathon Registrants Section */}
+        {selectedHackathon && (
+          <div className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/30 p-8 shadow-2xl">
+            <div className="flex justify-between items-center border-b border-slate-800 pb-4 mb-6">
+              <div>
+                <span className="text-[10px] uppercase font-bold text-indigo-400">Viewing Registrants for:</span>
+                <h2 className="text-xl font-bold text-slate-200">{selectedHackathon.title}</h2>
+              </div>
+              <button
+                onClick={() => setSelectedHackathon(null)}
+                className="text-xs bg-slate-800 hover:bg-slate-700 text-slate-350 px-2.5 py-1 rounded-md"
+              >
+                Close
+              </button>
+            </div>
+
+            {loadingTeams ? (
+              <div className="flex justify-center py-10">
+                <div className="h-8 w-8 animate-spin rounded-full border-t-2 border-indigo-500 border-opacity-70"></div>
+              </div>
+            ) : teams.length === 0 ? (
+              <div className="text-center py-10 text-xs text-slate-500">
+                No teams registered for this hackathon yet.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {teams.map((team) => (
+                  <div
+                    key={team._id}
+                    className="rounded-xl border border-slate-850 bg-slate-950/20 p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h4 className="text-base font-bold text-slate-200">{team.name}</h4>
+                        <span className={`text-[10px] font-semibold px-2 py-0.5 border rounded capitalize ${
+                          team.status === 'Approved'
+                            ? 'border-green-500/20 bg-green-500/10 text-green-400'
+                            : team.status === 'Rejected'
+                            ? 'border-red-500/20 bg-red-500/10 text-red-400'
+                            : 'border-yellow-500/20 bg-yellow-500/10 text-yellow-400'
+                        }`}>
+                          {team.status}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-400 mt-1">
+                        Leader: <strong className="text-slate-300">{team.leader?.name}</strong> ({team.leader?.email})
+                      </p>
+                      <div className="flex flex-wrap gap-1 mt-2">
+                        {team.members?.map((m) => (
+                          <span key={m._id} className="text-[9px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded">
+                            {m.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2 self-stretch md:self-auto justify-end">
+                      {team.status !== 'Approved' && (
+                        <button
+                          onClick={() => handleUpdateTeamStatus(team._id, 'Approved')}
+                          className="flex-1 md:flex-initial rounded bg-green-500/10 border border-green-500/20 hover:bg-green-500/20 px-3 py-1.5 text-xs text-green-400 font-semibold"
+                        >
+                          Approve
+                        </button>
+                      )}
+                      {team.status !== 'Rejected' && (
+                        <button
+                          onClick={() => handleUpdateTeamStatus(team._id, 'Rejected')}
+                          className="flex-1 md:flex-initial rounded bg-red-950/20 border border-red-500/15 hover:bg-red-950/40 px-3 py-1.5 text-xs text-red-400 font-semibold"
+                        >
+                          Reject
+                        </button>
+                      )}
+                      {team.status !== 'Pending' && (
+                        <button
+                          onClick={() => handleUpdateTeamStatus(team._id, 'Pending')}
+                          className="flex-1 md:flex-initial rounded bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs text-slate-350 font-semibold"
+                        >
+                          Reset to Pending
+                        </button>
+                      )}
+                    </div>
+
+                  </div>
+                ))}
+              </div>
+            )}
+
           </div>
         )}
       </main>
