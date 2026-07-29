@@ -139,7 +139,7 @@ const Signup = () => {
                 disabled={isSubmitting}
                 required
               />
-              <FaUser className="absolute left-3.5 top-4.5 text-slate-600 text-sm" />
+              <FaUser className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-sm" />
             </div>
 
             {/* Email Input */}
@@ -153,7 +153,7 @@ const Signup = () => {
                 disabled={isSubmitting}
                 required
               />
-              <FaEnvelope className="absolute left-3.5 top-4.5 text-slate-600 text-sm" />
+              <FaEnvelope className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-sm" />
             </div>
 
             {/* Password Input */}
@@ -167,7 +167,7 @@ const Signup = () => {
                 disabled={isSubmitting}
                 required
               />
-              <FaLock className="absolute left-3.5 top-4.5 text-slate-600 text-sm" />
+              <FaLock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-sm" />
             </div>
 
             {/* Role select */}
@@ -183,7 +183,7 @@ const Signup = () => {
                 <option value="Judge" className="bg-slate-950 text-white">Judge (Reviewer)</option>
                 <option value="Admin" className="bg-slate-950 text-white">Admin</option>
               </select>
-              <FaBriefcase className="absolute left-3.5 top-4.5 text-slate-600 text-sm pointer-events-none" />
+              <FaBriefcase className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-sm pointer-events-none" />
             </div>
 
             {/* Bio textarea */}

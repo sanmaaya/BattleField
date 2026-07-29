@@ -121,7 +121,7 @@ const Login = () => {
                 disabled={isSubmitting}
                 required
               />
-              <FaEnvelope className="absolute left-3.5 top-4.5 text-slate-600 text-sm" />
+              <FaEnvelope className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-sm" />
             </div>
 
             {/* Password Input */}
@@ -135,7 +135,7 @@ const Login = () => {
                 disabled={isSubmitting}
                 required
               />
-              <FaLock className="absolute left-3.5 top-4.5 text-slate-600 text-sm" />
+              <FaLock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 text-sm" />
             </div>
 
             {/* Forgot password spacer */}
