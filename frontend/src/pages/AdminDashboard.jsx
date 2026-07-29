@@ -157,17 +157,19 @@ const AdminDashboard = () => {
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 font-mono">
                     {[
                       { label: 'Total Users', value: stats?.totalUsers, color: 'text-white' },
-                      { label: 'Participants', value: totalParticipants, color: 'text-cyan-400' },
-                      { label: 'Organizers', value: totalOrganizers, color: 'text-indigo-400' },
-                      { label: 'Judges', value: totalJudges, color: 'text-purple-400' },
-                      { label: 'Active Hackathons', value: activeHackathons, color: 'text-green-400' },
-                      { label: 'Drafts', value: draftHackathons, color: 'text-yellow-400' },
-                      { label: 'Total Submissions', value: stats?.totalSubmissions, color: 'text-orange-400' },
-                      { label: 'Evaluations', value: stats?.totalReviews, color: 'text-pink-400' }
+                      { label: 'Participants', value: stats?.participants, color: 'text-cyan-400' },
+                      { label: 'Organizers', value: stats?.organizers, color: 'text-indigo-400' },
+                      { label: 'Judges', value: stats?.judges, color: 'text-purple-400' },
+                      { label: 'Active Hackathons', value: stats?.activeHackathons, color: 'text-green-400' },
+                      { label: 'Completed Hackathons', value: stats?.completedHackathons, color: 'text-slate-400' },
+                      { label: 'Drafts', value: stats?.draftHackathons, color: 'text-yellow-400' },
+                      { label: 'Platform Revenue', value: stats?.revenue ? `₹${stats.revenue}` : '₹0', color: 'text-emerald-400' },
+                      { label: 'Pending Organizers', value: stats?.pendingOrganizerRequests, color: 'text-orange-400' },
+                      { label: 'Total Submissions', value: stats?.totalSubmissions, color: 'text-pink-400' }
                     ].map(card => (
                       <div key={card.label} className="rounded-2xl border border-white/10 bg-slate-950/50 p-5">
                         <span className="text-[10px] text-slate-500 block uppercase tracking-wider">{card.label}</span>
-                        <span className={`text-3xl font-black ${card.color}`}>{card.value ?? 0}</span>
+                        <span className={`text-2xl font-black ${card.color}`}>{card.value ?? 0}</span>
                       </div>
                     ))}
                   </div>

@@ -22,6 +22,13 @@ const SubmissionPage = () => {
   const [githubUrl, setGithubUrl] = useState('');
   const [liveDemoUrl, setLiveDemoUrl] = useState('');
   const [techStack, setTechStack] = useState('');
+  const [architecture, setArchitecture] = useState('');
+  const [screenshots, setScreenshots] = useState('');
+  const [demoVideo, setDemoVideo] = useState('');
+  const [presentationSlides, setPresentationSlides] = useState('');
+  const [finalReportPdf, setFinalReportPdf] = useState('');
+  const [additionalResources, setAdditionalResources] = useState('');
+  const [status, setStatus] = useState('Submitted');
   const [isEditMode, setIsEditMode] = useState(false);
   const [submissionId, setSubmissionId] = useState(null);
 
@@ -55,6 +62,13 @@ const SubmissionPage = () => {
                 setGithubUrl(submission.githubUrl);
                 setLiveDemoUrl(submission.liveDemoUrl || '');
                 setTechStack(submission.techStack.join(', '));
+                setArchitecture(submission.architecture || '');
+                setScreenshots(submission.screenshots?.join(', ') || '');
+                setDemoVideo(submission.demoVideo || '');
+                setPresentationSlides(submission.presentationSlides || '');
+                setFinalReportPdf(submission.finalReportPdf || '');
+                setAdditionalResources(submission.additionalResources || '');
+                setStatus(submission.status || 'Submitted');
               }
             }
           } else {
@@ -100,7 +114,14 @@ const SubmissionPage = () => {
         description,
         githubUrl,
         liveDemoUrl,
-        techStack
+        techStack,
+        architecture,
+        screenshots: screenshots ? screenshots.split(',').map(s => s.trim()).filter(Boolean) : [],
+        demoVideo,
+        presentationSlides,
+        finalReportPdf,
+        additionalResources,
+        status
       };
 
       let res;
@@ -264,7 +285,7 @@ const SubmissionPage = () => {
               </div>
             </div>
 
-            <div>
+             <div>
               <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 font-mono">
                 Tech Stack Used (Comma separated) *
               </label>
@@ -279,13 +300,112 @@ const SubmissionPage = () => {
               />
             </div>
 
-            <button
-              type="submit"
-              className="w-full rounded-xl bg-gradient-to-r from-indigo-500 to-purple-650 py-3.5 text-xs font-bold text-white transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50 font-mono uppercase tracking-widest"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? 'PROCESSING...' : isEditMode ? 'UPDATE_SUBMISSION' : 'SUBMIT_PROJECT_FINAL'}
-            </button>
+            <div>
+              <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 font-mono">
+                System Architecture / Design Description
+              </label>
+              <textarea
+                value={architecture}
+                onChange={(e) => setArchitecture(e.target.value)}
+                className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                placeholder="Describe structural layers, databases, servers, APIs..."
+                rows="3"
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 font-mono">
+                  Screenshot Image URLs (Comma separated)
+                </label>
+                <input
+                  type="text"
+                  value={screenshots}
+                  onChange={(e) => setScreenshots(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                  placeholder="https://imgur.com/image1.png, https://imgur.com/image2.png"
+                  disabled={isSubmitting}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 font-mono">
+                  Demo Video URL
+                </label>
+                <input
+                  type="url"
+                  value={demoVideo}
+                  onChange={(e) => setDemoVideo(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                  placeholder="https://youtube.com/watch?v=..."
+                  disabled={isSubmitting}
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 font-mono">
+                  Presentation Slides Link
+                </label>
+                <input
+                  type="url"
+                  value={presentationSlides}
+                  onChange={(e) => setPresentationSlides(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                  placeholder="https://docs.google.com/presentation/..."
+                  disabled={isSubmitting}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 font-mono">
+                  Final Project Report (PDF Link)
+                </label>
+                <input
+                  type="url"
+                  value={finalReportPdf}
+                  onChange={(e) => setFinalReportPdf(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                  placeholder="https://drive.google.com/file/..."
+                  disabled={isSubmitting}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 font-mono">
+                Additional Documents / Resources
+              </label>
+              <textarea
+                value={additionalResources}
+                onChange={(e) => setAdditionalResources(e.target.value)}
+                className="mt-1.5 w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                placeholder="List any extra resource URLs or helpful references..."
+                rows="2"
+                disabled={isSubmitting}
+              />
+            </div>
+
+            <div className="flex gap-4">
+              <button
+                type="submit"
+                onClick={() => setStatus('Draft')}
+                className="w-1/2 rounded-xl border border-indigo-500/30 hover:bg-indigo-550/10 py-3.5 text-xs font-bold text-indigo-400 transition-all font-mono uppercase tracking-widest"
+                disabled={isSubmitting}
+              >
+                Save Draft
+              </button>
+              <button
+                type="submit"
+                onClick={() => setStatus('Submitted')}
+                className="w-1/2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-650 py-3.5 text-xs font-bold text-white transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50 font-mono uppercase tracking-widest"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'PROCESSING...' : 'SUBMIT_PROJECT_FINAL'}
+              </button>
+            </div>
           </form>
         </div>
       </main>

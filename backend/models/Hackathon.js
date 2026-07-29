@@ -65,6 +65,34 @@ const hackathonSchema = new mongoose.Schema(
       type: Number,
       default: 0 // Free by default, otherwise specified
     },
+    banner: {
+      type: String,
+      default: ''
+    },
+    sponsors: {
+      type: [String],
+      default: []
+    },
+    eligibility: {
+      maxGradYear: { type: Number },
+      minCgpa: { type: Number },
+      requiredSkills: { type: [String], default: [] },
+      collegeOnly: { type: Boolean, default: false },
+      country: { type: String, default: '' },
+      minAge: { type: Number }
+    },
+    rules: {
+      type: String,
+      default: ''
+    },
+    resources: {
+      type: String,
+      default: ''
+    },
+    timeline: {
+      type: String,
+      default: ''
+    },
     problemStatements: [
       {
         title: { type: String, required: true },

@@ -20,7 +20,18 @@ const CreateHackathon = () => {
     maxTeamSize: 4,
     judgingCriteria: '',
     entryFee: 0,
-    problemAssignmentMode: 'Manual'
+    problemAssignmentMode: 'Manual',
+    banner: '',
+    sponsors: '',
+    maxGradYear: '',
+    minCgpa: '',
+    requiredSkills: '',
+    collegeOnly: false,
+    country: '',
+    minAge: '',
+    rules: '',
+    resources: '',
+    timeline: ''
   });
   const [problemStatements, setProblemStatements] = useState([{ title: '', description: '' }]);
 
@@ -57,7 +68,18 @@ const CreateHackathon = () => {
               maxTeamSize: hackathon.maxTeamSize || 4,
               judgingCriteria: hackathon.judgingCriteria?.join(', ') || '',
               entryFee: hackathon.entryFee || 0,
-              problemAssignmentMode: hackathon.problemAssignmentMode || 'Manual'
+              problemAssignmentMode: hackathon.problemAssignmentMode || 'Manual',
+              banner: hackathon.banner || '',
+              sponsors: hackathon.sponsors?.join(', ') || '',
+              maxGradYear: hackathon.eligibility?.maxGradYear || '',
+              minCgpa: hackathon.eligibility?.minCgpa || '',
+              requiredSkills: hackathon.eligibility?.requiredSkills?.join(', ') || '',
+              collegeOnly: hackathon.eligibility?.collegeOnly || false,
+              country: hackathon.eligibility?.country || '',
+              minAge: hackathon.eligibility?.minAge || '',
+              rules: hackathon.rules || '',
+              resources: hackathon.resources || '',
+              timeline: hackathon.timeline || ''
             });
             if (hackathon.problemStatements?.length) {
               setProblemStatements(hackathon.problemStatements);
@@ -138,11 +160,32 @@ const CreateHackathon = () => {
       : undefined;
 
     const payload = {
-      ...formData,
+      title: formData.title,
+      description: formData.description,
+      theme: formData.theme,
+      startDate: formData.startDate,
+      endDate: formData.endDate,
+      registrationDeadline: formData.registrationDeadline,
+      mode: formData.mode,
+      location: formData.location,
       minTeamSize: parseInt(formData.minTeamSize),
       maxTeamSize: parseInt(formData.maxTeamSize),
-      entryFee: parseFloat(formData.entryFee) || 0,
       judgingCriteria: criteriaArray,
+      entryFee: parseFloat(formData.entryFee) || 0,
+      problemAssignmentMode: formData.problemAssignmentMode,
+      banner: formData.banner,
+      sponsors: formData.sponsors ? formData.sponsors.split(',').map(s => s.trim()).filter(Boolean) : [],
+      eligibility: {
+        maxGradYear: formData.maxGradYear ? Number(formData.maxGradYear) : undefined,
+        minCgpa: formData.minCgpa ? Number(formData.minCgpa) : undefined,
+        requiredSkills: formData.requiredSkills ? formData.requiredSkills.split(',').map(s => s.trim()).filter(Boolean) : [],
+        collegeOnly: !!formData.collegeOnly,
+        country: formData.country || '',
+        minAge: formData.minAge ? Number(formData.minAge) : undefined
+      },
+      rules: formData.rules,
+      resources: formData.resources,
+      timeline: formData.timeline,
       problemStatements: problemStatements.filter(p => p.title.trim()),
       isDraft: true // Always start as draft – organizer must pay to publish
     };
@@ -368,12 +411,151 @@ const CreateHackathon = () => {
                 name="judgingCriteria"
                 value={formData.judgingCriteria}
                 onChange={handleChange}
-                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2 text-sm text-white transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2 text-sm text-white transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono"
                 placeholder="Innovation, UI/UX, Documentation, Scalability"
               />
-              <span className="text-[10px] text-slate-500 mt-1 block">
+              <span className="text-[10px] text-slate-500 mt-1 block font-mono">
                 Leave blank to use defaults (Innovation, Technical Complexity, UI/UX, Functionality, Scalability, Documentation, Presentation).
               </span>
+            </div>
+          </div>
+
+          {/* Banner & Sponsors */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+                Banner Image URL
+              </label>
+              <input
+                type="url"
+                name="banner"
+                value={formData.banner}
+                onChange={handleChange}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                placeholder="https://images.unsplash.com/..."
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+                Sponsors (Comma separated)
+              </label>
+              <input
+                type="text"
+                name="sponsors"
+                value={formData.sponsors}
+                onChange={handleChange}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                placeholder="Google, Microsoft, OpenAI"
+              />
+            </div>
+          </div>
+
+          {/* Eligibility Section */}
+          <div className="border border-indigo-500/20 bg-indigo-500/5 rounded-xl p-5 mt-6 space-y-4">
+            <h3 className="text-xs font-bold text-indigo-400 uppercase tracking-widest font-mono">// ELIGIBILITY_RULES</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-slate-400">Max Graduation Year</label>
+                <input
+                  type="number"
+                  name="maxGradYear"
+                  value={formData.maxGradYear}
+                  onChange={handleChange}
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  placeholder="e.g. 2027"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-slate-400">Min CGPA</label>
+                <input
+                  type="number"
+                  step="0.1"
+                  name="minCgpa"
+                  value={formData.minCgpa}
+                  onChange={handleChange}
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  placeholder="e.g. 8.0"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-slate-400">Required Skills</label>
+                <input
+                  type="text"
+                  name="requiredSkills"
+                  value={formData.requiredSkills}
+                  onChange={handleChange}
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  placeholder="React, Python"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-slate-400">Country</label>
+                <input
+                  type="text"
+                  name="country"
+                  value={formData.country}
+                  onChange={handleChange}
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  placeholder="e.g. India"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-slate-400">Min Age</label>
+                <input
+                  type="number"
+                  name="minAge"
+                  value={formData.minAge}
+                  onChange={handleChange}
+                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  placeholder="e.g. 18"
+                />
+              </div>
+              <div className="flex items-center gap-2 mt-5">
+                <input
+                  type="checkbox"
+                  id="collegeOnly"
+                  name="collegeOnly"
+                  checked={formData.collegeOnly}
+                  onChange={e => setFormData(prev => ({ ...prev, collegeOnly: e.target.checked }))}
+                  className="rounded border-slate-700 bg-slate-950 text-indigo-500 focus:ring-indigo-500"
+                />
+                <label htmlFor="collegeOnly" className="text-[10px] font-bold uppercase text-slate-400 cursor-pointer select-none">
+                  College Only
+                </label>
+              </div>
+            </div>
+          </div>
+
+          {/* Rules, Resources & Timeline Textareas */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+                Event Rules / Guidelines
+              </label>
+              <textarea
+                name="rules"
+                value={formData.rules}
+                onChange={handleChange}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                placeholder="1. Plagiarism is strictly prohibited.
+2. Teams must develop their solution during the event timeline."
+                rows="3"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+                Sponsors & Resources / Timeline Description
+              </label>
+              <textarea
+                name="resources"
+                value={formData.resources}
+                onChange={handleChange}
+                className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none font-mono"
+                placeholder="Links to APIs, SDKs, boilerplates, or schedule descriptions..."
+                rows="3"
+              />
             </div>
           </div>
 

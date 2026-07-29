@@ -45,7 +45,9 @@ const userSchema = new mongoose.Schema(
       website: { type: String, default: '' },
       linkedin: { type: String, default: '' },
       description: { type: String, default: '' },
-      phone: { type: String, default: '' }
+      phone: { type: String, default: '' },
+      contactEmail: { type: String, default: '' },
+      gst: { type: String, default: '' }
     },
     profile: {
       bio: { type: String, default: '' },
@@ -60,7 +62,19 @@ const userSchema = new mongoose.Schema(
       degree: { type: String, default: '' },
       branch: { type: String, default: '' },
       graduationYear: { type: Number },
-      experience: { type: String, default: '' }
+      cgpa: { type: Number },
+      experience: { type: String, default: '' },
+      certificates: [{
+        title: { type: String, default: '' },
+        issuer: { type: String, default: '' },
+        issueDate: { type: String, default: '' }
+      }],
+      projects: [{
+        title: { type: String, default: '' },
+        description: { type: String, default: '' },
+        githubUrl: { type: String, default: '' },
+        demoUrl: { type: String, default: '' }
+      }]
     }
   },
   {

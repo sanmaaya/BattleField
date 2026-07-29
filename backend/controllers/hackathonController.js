@@ -21,7 +21,13 @@ exports.createHackathon = async (req, res) => {
       entryFee,
       problemStatements,
       problemAssignmentMode,
-      isDraft
+      isDraft,
+      banner,
+      sponsors,
+      eligibility,
+      rules,
+      resources,
+      timeline
     } = req.body;
 
     // 1. Double check dates hierarchy validation
@@ -61,7 +67,13 @@ exports.createHackathon = async (req, res) => {
       problemStatements: problemStatements || [],
       problemAssignmentMode: problemAssignmentMode || 'Manual',
       isDraft: isDraft !== undefined ? isDraft : true,
-      organizer: req.user.id // Captured from protect middleware
+      organizer: req.user.id, // Captured from protect middleware
+      banner: banner || '',
+      sponsors: sponsors || [],
+      eligibility: eligibility || {},
+      rules: rules || '',
+      resources: resources || '',
+      timeline: timeline || ''
     });
 
 
@@ -94,7 +106,7 @@ exports.createHackathon = async (req, res) => {
 // @access  Public
 exports.getHackathons = async (req, res) => {
   try {
-    const { search, status, mode, registration, theme } = req.query;
+    const { search, status, mode, registration, theme, organizer } = req.query;
     let query = {};
 
     // 1. Full-text search regex
@@ -119,12 +131,16 @@ exports.getHackathons = async (req, res) => {
     if (registration) {
       query.isRegistrationOpen = registration === 'open';
     }
+    if (organizer) {
+      query.organizer = organizer;
+    }
 
     // 3. Only show published (non-draft) hackathons to public catalog
     //    Organizer console fetches all (including drafts) via direct API calls
     const showDrafts = req.query.includeDrafts === 'true';
     if (!showDrafts) {
-      query.isDraft = { $ne: true };
+      query.isDraft = false;
+      query.publishingFeePaid = true;
     }
 
     // 4. Query records, sorted by closest upcoming start date

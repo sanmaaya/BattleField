@@ -235,7 +235,24 @@ exports.toggleBlockUser = async (req, res) => {
 // @access  Private
 exports.updateProfile = async (req, res) => {
   try {
-    const { name, bio, skills, github, phoneNumber, linkedin, college, avatar } = req.body;
+    const {
+      name,
+      bio,
+      skills,
+      github,
+      phoneNumber,
+      linkedin,
+      college,
+      avatar,
+      degree,
+      branch,
+      graduationYear,
+      experience,
+      resumeUrl,
+      portfolioUrl,
+      certificates,
+      projects
+    } = req.body;
 
     const user = await User.findById(req.user.id);
     if (!user) {
@@ -249,9 +266,23 @@ exports.updateProfile = async (req, res) => {
     user.profile.linkedin = linkedin !== undefined ? linkedin : user.profile.linkedin;
     user.profile.college = college !== undefined ? college : user.profile.college;
     user.profile.avatar = avatar !== undefined ? avatar : user.profile.avatar;
+    user.profile.degree = degree !== undefined ? degree : user.profile.degree;
+    user.profile.branch = branch !== undefined ? branch : user.profile.branch;
+    user.profile.graduationYear = graduationYear !== undefined ? graduationYear : user.profile.graduationYear;
+    user.profile.experience = experience !== undefined ? experience : user.profile.experience;
+    user.profile.resumeUrl = resumeUrl !== undefined ? resumeUrl : user.profile.resumeUrl;
+    user.profile.portfolioUrl = portfolioUrl !== undefined ? portfolioUrl : user.profile.portfolioUrl;
 
     if (skills) {
       user.profile.skills = Array.isArray(skills) ? skills : skills.split(',').map(s => s.trim());
+    }
+
+    if (certificates) {
+      user.profile.certificates = certificates;
+    }
+
+    if (projects) {
+      user.profile.projects = projects;
     }
 
     await user.save();
@@ -275,7 +306,15 @@ exports.getPlatformStats = async (req, res) => {
     const Review = require('../models/Review');
 
     const totalUsers = await User.countDocuments({});
+    const participantsCount = await User.countDocuments({ role: 'Participant' });
+    const organizersCount = await User.countDocuments({ role: 'Organizer' });
+    const judgesCount = await User.countDocuments({ role: 'Judge' });
+
     const totalHackathons = await Hackathon.countDocuments({});
+    const activeHackathons = await Hackathon.countDocuments({ status: { $in: ['Upcoming', 'Ongoing'] }, isDraft: false });
+    const completedHackathons = await Hackathon.countDocuments({ status: 'Completed' });
+    const draftHackathons = await Hackathon.countDocuments({ isDraft: true });
+
     const totalTeams = await Team.countDocuments({});
     const totalSubmissions = await Submission.countDocuments({});
     const totalReviews = await Review.countDocuments({});
@@ -284,11 +323,35 @@ exports.getPlatformStats = async (req, res) => {
     const approvedTeams = await Team.countDocuments({ status: 'Approved' });
     const rejectedTeams = await Team.countDocuments({ status: 'Rejected' });
 
+    const pendingOrganizerRequests = await User.countDocuments({ role: 'Organizer', isApproved: false });
+
+    // Calculate simulated and real revenue
+    // 1. Flat platform publishing fee for each non-draft hackathon (e.g. $99)
+    const publishedHackathonsCount = await Hackathon.countDocuments({ publishingFeePaid: true });
+    const platformPublishingRevenue = publishedHackathonsCount * 99;
+
+    // 2. Sum entry fee from all paid, confirmed participant teams
+    const paidTeams = await Team.find({ entryFeePaid: true }).populate('hackathon');
+    let teamRegistrationRevenue = 0;
+    paidTeams.forEach(t => {
+      if (t.hackathon && t.hackathon.entryFee) {
+        teamRegistrationRevenue += t.hackathon.entryFee;
+      }
+    });
+
+    const totalRevenue = platformPublishingRevenue + teamRegistrationRevenue;
+
     return res.status(200).json({
       success: true,
       data: {
         totalUsers,
+        participants: participantsCount,
+        organizers: organizersCount,
+        judges: judgesCount,
         totalHackathons,
+        activeHackathons,
+        completedHackathons,
+        draftHackathons,
         totalTeams,
         totalSubmissions,
         totalReviews,
@@ -296,7 +359,11 @@ exports.getPlatformStats = async (req, res) => {
           pending: pendingTeams,
           approved: approvedTeams,
           rejected: rejectedTeams
-        }
+        },
+        pendingOrganizerRequests,
+        revenue: totalRevenue,
+        platformPublishingRevenue,
+        teamRegistrationRevenue
       }
     });
   } catch (error) {

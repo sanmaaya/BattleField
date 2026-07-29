@@ -32,7 +32,8 @@ const seed = async () => {
       name: 'Event Organizer',
       email: 'organizer@example.com',
       password: 'password123',
-      role: 'Organizer'
+      role: 'Organizer',
+      isApproved: true
     });
 
     const admin = await User.create({
@@ -113,7 +114,7 @@ const seed = async () => {
       team: team._id,
       hackathon: hackathon._id,
       submittedBy: alice._id,
-      status: 'Pending'
+      status: 'Submitted'
     });
     console.log('Submission seeded:', submission.projectName);
 

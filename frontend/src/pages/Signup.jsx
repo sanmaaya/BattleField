@@ -12,6 +12,11 @@ const Signup = () => {
   const [orgName, setOrgName] = useState('');
   const [orgWebsite, setOrgWebsite] = useState('');
   const [orgDescription, setOrgDescription] = useState('');
+  const [orgLogo, setOrgLogo] = useState('');
+  const [orgContactEmail, setOrgContactEmail] = useState('');
+  const [orgPhone, setOrgPhone] = useState('');
+  const [orgLinkedin, setOrgLinkedin] = useState('');
+  const [orgGst, setOrgGst] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -42,7 +47,16 @@ const Signup = () => {
     if (!validateForm()) return;
 
     setIsSubmitting(true);
-    const orgData = role === 'Organizer' ? { name: orgName, website: orgWebsite, description: orgDescription } : null;
+    const orgData = role === 'Organizer' ? {
+      name: orgName,
+      logo: orgLogo,
+      website: orgWebsite,
+      description: orgDescription,
+      contactEmail: orgContactEmail,
+      phone: orgPhone,
+      linkedin: orgLinkedin,
+      gst: orgGst
+    } : null;
     const result = await register(name, email, password, role, bio, orgData);
     setIsSubmitting(false);
 
@@ -203,10 +217,62 @@ const Signup = () => {
                 <div className="relative">
                   <input
                     type="url"
+                    value={orgLogo}
+                    onChange={e => setOrgLogo(e.target.value)}
+                    className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none font-mono"
+                    placeholder="Organization Logo Image URL"
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div className="relative">
+                  <input
+                    type="url"
                     value={orgWebsite}
                     onChange={e => setOrgWebsite(e.target.value)}
                     className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none font-mono"
                     placeholder="Website URL (https://...)"
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div className="relative">
+                  <input
+                    type="email"
+                    value={orgContactEmail}
+                    onChange={e => setOrgContactEmail(e.target.value)}
+                    className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none font-mono"
+                    placeholder="Contact Email *"
+                    required={role === 'Organizer'}
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={orgPhone}
+                    onChange={e => setOrgPhone(e.target.value)}
+                    className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none font-mono"
+                    placeholder="Phone Number *"
+                    required={role === 'Organizer'}
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div className="relative">
+                  <input
+                    type="url"
+                    value={orgLinkedin}
+                    onChange={e => setOrgLinkedin(e.target.value)}
+                    className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none font-mono"
+                    placeholder="LinkedIn URL (https://...)"
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={orgGst}
+                    onChange={e => setOrgGst(e.target.value)}
+                    className="w-full rounded-xl border border-white/10 bg-slate-900/30 px-4 py-3 text-sm text-white placeholder-slate-600 transition-all focus:border-indigo-500 focus:outline-none font-mono"
+                    placeholder="GST Number (Optional)"
                     disabled={isSubmitting}
                   />
                 </div>

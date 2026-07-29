@@ -1,5 +1,36 @@
 const Team = require('../models/Team');
 const Hackathon = require('../models/Hackathon');
+const User = require('../models/User');
+
+// Helper to check participant eligibility based on hackathon criteria
+const checkEligibility = (user, hackathon) => {
+  if (!hackathon.eligibility) return { eligible: true };
+  
+  const { maxGradYear, minCgpa, requiredSkills, collegeOnly } = hackathon.eligibility;
+  const profile = user.profile || {};
+
+  if (maxGradYear && profile.graduationYear && profile.graduationYear > maxGradYear) {
+    return { eligible: false, reason: `This hackathon requires graduation year <= ${maxGradYear}` };
+  }
+
+  if (minCgpa && profile.cgpa && profile.cgpa < minCgpa) {
+    return { eligible: false, reason: `Minimum CGPA of ${minCgpa} is required. Your profile has ${profile.cgpa}` };
+  }
+
+  if (collegeOnly && !profile.college) {
+    return { eligible: false, reason: 'This hackathon is only open to college students. Please update your profile with your college name.' };
+  }
+
+  if (requiredSkills && requiredSkills.length > 0) {
+    const userSkills = (profile.skills || []).map(s => s.toLowerCase());
+    const hasRequiredSkill = requiredSkills.some(skill => userSkills.includes(skill.toLowerCase()));
+    if (!hasRequiredSkill) {
+      return { eligible: false, reason: `You must possess at least one of the following skills: ${requiredSkills.join(', ')}` };
+    }
+  }
+
+  return { eligible: true };
+};
 
 // Helper to check if a user is already registered for a specific hackathon in any team
 const checkUserRegistration = async (userId, hackathonId) => {
@@ -37,6 +68,19 @@ exports.createTeam = async (req, res) => {
       return res.status(400).json({
         success: false,
         error: 'Registration for this hackathon is currently closed'
+      });
+    }
+
+    // Check Eligibility
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
+    const eligibilityCheck = checkEligibility(user, hackathon);
+    if (!eligibilityCheck.eligible) {
+      return res.status(400).json({
+        success: false,
+        error: `Eligibility Check Failed: ${eligibilityCheck.reason}`
       });
     }
 
@@ -121,6 +165,19 @@ exports.joinTeam = async (req, res) => {
       return res.status(400).json({
         success: false,
         error: 'Registration for this hackathon is closed'
+      });
+    }
+
+    // Check Eligibility
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
+    const eligibilityCheck = checkEligibility(user, hackathon);
+    if (!eligibilityCheck.eligible) {
+      return res.status(400).json({
+        success: false,
+        error: `Eligibility Check Failed: ${eligibilityCheck.reason}`
       });
     }
 

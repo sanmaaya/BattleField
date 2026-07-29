@@ -14,6 +14,7 @@ const Dashboard = () => {
   const [myTeams, setMyTeams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCert, setSelectedCert] = useState(null);
 
   // Tab state for sidebar
   const [activeTab, setActiveTab] = useState('Profile');
@@ -54,7 +55,7 @@ const Dashboard = () => {
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/10 blur-[130px] rounded-full pointer-events-none"></div>
 
       {/* LEFT SIDEBAR (Inspired by structure image) */}
-      <aside className="w-64 border-r border-white/5 bg-slate-950/40 backdrop-blur-md flex flex-col justify-between p-6 z-15">
+      <aside className="w-64 h-screen sticky top-0 border-r border-white/5 bg-slate-950/40 backdrop-blur-md flex flex-col justify-between p-6 z-15 overflow-y-auto">
         <div>
           {/* Logo */}
           <div className="mb-10 pl-2">
@@ -121,7 +122,7 @@ const Dashboard = () => {
               }`}
             >
               <FaAward className="text-sm" />
-              <span>Achievements</span>
+              <span>Certificates</span>
             </button>
 
             <button
@@ -174,7 +175,7 @@ const Dashboard = () => {
             {activeTab === 'Profile' && 'Profile HUD'}
             {activeTab === 'Hackathons' && 'Registered Events'}
             {activeTab === 'Completed' && 'Completed Tournaments'}
-            {activeTab === 'Achievements' && 'SQUAD Achievements'}
+            {activeTab === 'Achievements' && 'Certificates & Achievements'}
             {activeTab === 'Schedule' && 'Scheduler Dashboard'}
             {activeTab === 'Messages' && 'System Notifications'}
           </h2>
@@ -425,8 +426,75 @@ const Dashboard = () => {
           )}
 
           {activeTab === 'Achievements' && (
-            <div className="text-center py-20 border border-dashed border-white/10 rounded-2xl bg-slate-950/40 font-mono text-xs text-slate-500">
-              NO SPECIAL SQUAD BADGES ASSIGNED YET
+            <div className="space-y-6">
+              <h3 className="text-sm font-bold text-slate-350 uppercase tracking-widest font-mono border-b border-white/5 pb-3">// YOUR DIGITAL CREDENTIALS</h3>
+              {myTeams.filter(t => t.status === 'Approved').length === 0 ? (
+                <div className="text-center py-20 border border-dashed border-white/10 rounded-2xl bg-slate-950/40 font-mono text-xs text-slate-500">
+                  NO DIGITAL CERTIFICATES GENERATED YET. YOUR TEAMS MUST BE APPROVED AND PARTICIPATING TO UNLOCK.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono">
+                  {myTeams.filter(t => t.status === 'Approved').map((t) => {
+                    // Check if they won the hackathon (mock check if submission was Winner or if they are in winners list)
+                    const isWinner = t.hackathon?.winners?.includes(t._id) || t.status === 'Winner';
+                    return (
+                      <React.Fragment key={t._id}>
+                        {/* Participation certificate */}
+                        <div className="border border-indigo-500/20 bg-indigo-500/5 rounded-2xl p-6 relative overflow-hidden backdrop-blur-md flex flex-col justify-between hover:border-indigo-500/40 transition-all">
+                          <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/5 rounded-bl-full pointer-events-none"></div>
+                          <div>
+                            <div className="flex justify-between items-start">
+                              <span className="text-[9px] text-indigo-400 font-bold tracking-widest uppercase">// CERT_STATUS: READY</span>
+                              <span className="text-xl">🎓</span>
+                            </div>
+                            <h4 className="text-sm font-bold text-slate-200 mt-4 uppercase">Participation Certificate</h4>
+                            <p className="text-[10px] text-slate-400 mt-1 uppercase">Tournament: {t.hackathon?.title}</p>
+                            <p className="text-[9px] text-slate-500 mt-0.5 uppercase">Squad: {t.name}</p>
+                          </div>
+                          <button
+                            onClick={() => setSelectedCert({
+                              type: 'Participation',
+                              hackathonTitle: t.hackathon?.title,
+                              teamName: t.name,
+                              theme: t.hackathon?.theme
+                            })}
+                            className="mt-6 w-full py-2.5 rounded-xl bg-indigo-600/30 hover:bg-indigo-605 border border-indigo-500/20 text-white font-bold uppercase tracking-widest text-[9px] transition-all"
+                          >
+                            View Certificate
+                          </button>
+                        </div>
+
+                        {/* Winner certificate (if applicable) */}
+                        {isWinner && (
+                          <div className="border border-yellow-500/25 bg-yellow-500/5 rounded-2xl p-6 relative overflow-hidden backdrop-blur-md flex flex-col justify-between hover:border-yellow-500/45 transition-all">
+                            <div className="absolute top-0 right-0 w-24 h-24 bg-yellow-500/5 rounded-bl-full pointer-events-none"></div>
+                            <div>
+                              <div className="flex justify-between items-start">
+                                <span className="text-[9px] text-yellow-400 font-bold tracking-widest uppercase">// WINNER_SEAL: SECURED</span>
+                                <span className="text-xl">🥇</span>
+                              </div>
+                              <h4 className="text-sm font-bold text-yellow-400 mt-4 uppercase">Winner Certificate</h4>
+                              <p className="text-[10px] text-slate-400 mt-1 uppercase">Tournament: {t.hackathon?.title}</p>
+                              <p className="text-[9px] text-slate-500 mt-0.5 uppercase">Squad: {t.name}</p>
+                            </div>
+                            <button
+                              onClick={() => setSelectedCert({
+                                type: 'Winner',
+                                hackathonTitle: t.hackathon?.title,
+                                teamName: t.name,
+                                theme: t.hackathon?.theme
+                              })}
+                              className="mt-6 w-full py-2.5 rounded-xl bg-yellow-600/30 hover:bg-yellow-600/50 border border-yellow-500/20 text-yellow-400 font-bold uppercase tracking-widest text-[9px] transition-all"
+                            >
+                              View Winner Seal
+                            </button>
+                          </div>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
 
@@ -456,6 +524,71 @@ const Dashboard = () => {
 
       </div>
 
+      {/* Certificate Modal Overlay */}
+      {selectedCert && (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+          <div className="relative w-full max-w-3xl border border-indigo-500/30 bg-slate-950/95 rounded-3xl p-8 md:p-12 text-slate-350 shadow-2xl relative">
+            
+            <div className="absolute top-4 left-4 text-[8px] font-mono text-indigo-400 tracking-wider">// BATTLEFIELD_SECURE_DOCUMENT // AGENT_{user?._id?.slice(-6).toUpperCase()}</div>
+            <button
+              onClick={() => setSelectedCert(null)}
+              className="absolute top-4 right-4 text-xs font-mono text-slate-500 hover:text-white uppercase tracking-widest transition-colors"
+            >
+              [ Close ]
+            </button>
+
+            <div className="border border-indigo-500/20 p-8 md:p-10 rounded-2xl text-center space-y-6 relative bg-slate-950/30">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-indigo-500/5 via-transparent to-transparent pointer-events-none"></div>
+
+              {/* Award seal */}
+              <div className="text-5xl my-4 text-center">
+                {selectedCert.type === 'Winner' ? '🥇' : '🎖'}
+              </div>
+
+              <h1 className="text-2xl md:text-3xl font-black tracking-widest uppercase text-slate-100 font-mono">
+                Certificate of {selectedCert.type === 'Winner' ? 'Excellence' : 'Participation'}
+              </h1>
+              
+              <p className="text-[9px] uppercase tracking-widest text-slate-500 font-mono">
+                This document officially recognizes that hacker
+              </p>
+
+              <h2 className="text-xl md:text-2xl font-bold text-indigo-400 capitalize border-b border-indigo-500/20 pb-2 max-w-md mx-auto font-mono">
+                {user?.name}
+              </h2>
+
+              <p className="text-[11px] max-w-lg mx-auto leading-relaxed font-mono text-slate-400 uppercase">
+                {selectedCert.type === 'Winner' 
+                  ? `For outstanding technical innovation, architectural design, and securing a winning rank in the Battlefield hackathon: ${selectedCert.hackathonTitle} under theme "${selectedCert.theme}" with Squad "${selectedCert.teamName}".`
+                  : `For active collaboration, deployment, and successful submission of solutions in the Battlefield hackathon: ${selectedCert.hackathonTitle} under theme "${selectedCert.theme}" with Squad "${selectedCert.teamName}".`
+                }
+              </p>
+
+              {/* Signatures */}
+              <div className="grid grid-cols-2 gap-8 pt-8 max-w-md mx-auto font-mono text-[8px] uppercase tracking-widest">
+                <div className="border-t border-white/10 pt-3">
+                  <span className="block font-bold text-slate-350">SYSTEM ADMINISTRATOR</span>
+                  <span className="block text-slate-500 mt-1">BATTLEFIELD HACKVERSE</span>
+                </div>
+                <div className="border-t border-white/10 pt-3">
+                  <span className="block font-bold text-slate-350">CHIEF ORGANIZER</span>
+                  <span className="block text-slate-500 mt-1">COORDINATION TEAM</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Print action button */}
+            <div className="mt-8 flex justify-center">
+              <button
+                onClick={() => window.print()}
+                className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-[9px] font-bold uppercase tracking-widest shadow-lg shadow-indigo-500/20 active:scale-[0.98] transition-all"
+              >
+                Print / Download PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

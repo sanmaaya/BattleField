@@ -7,7 +7,24 @@ const Hackathon = require('../models/Hackathon');
 // @access  Private (Participant)
 exports.createSubmission = async (req, res) => {
   try {
-    const { hackathonId, teamId, projectName, problemStatement, solution, description, githubUrl, liveDemoUrl, techStack } = req.body;
+    const {
+      hackathonId,
+      teamId,
+      projectName,
+      problemStatement,
+      solution,
+      description,
+      githubUrl,
+      liveDemoUrl,
+      techStack,
+      architecture,
+      screenshots,
+      demoVideo,
+      presentationSlides,
+      finalReportPdf,
+      additionalResources,
+      status
+    } = req.body;
 
     if (!hackathonId || !teamId || !projectName || !problemStatement || !solution || !description || !githubUrl || !techStack) {
       return res.status(400).json({ success: false, error: 'Please enter all required fields' });
@@ -38,6 +55,13 @@ exports.createSubmission = async (req, res) => {
       githubUrl,
       liveDemoUrl,
       techStack: Array.isArray(techStack) ? techStack : techStack.split(',').map(t => t.trim()),
+      architecture: architecture || '',
+      screenshots: screenshots || [],
+      demoVideo: demoVideo || '',
+      presentationSlides: presentationSlides || '',
+      finalReportPdf: finalReportPdf || '',
+      additionalResources: additionalResources || '',
+      status: status || 'Submitted',
       team: teamId,
       hackathon: hackathonId,
       submittedBy: req.user.id
@@ -84,7 +108,22 @@ exports.getSubmissionById = async (req, res) => {
 // @access  Private (Participant)
 exports.updateSubmission = async (req, res) => {
   try {
-    const { projectName, problemStatement, solution, description, githubUrl, liveDemoUrl, techStack } = req.body;
+    const {
+      projectName,
+      problemStatement,
+      solution,
+      description,
+      githubUrl,
+      liveDemoUrl,
+      techStack,
+      architecture,
+      screenshots,
+      demoVideo,
+      presentationSlides,
+      finalReportPdf,
+      additionalResources,
+      status
+    } = req.body;
 
     const submission = await Submission.findById(req.params.id);
     if (!submission) {
@@ -109,6 +148,14 @@ exports.updateSubmission = async (req, res) => {
     submission.description = description || submission.description;
     submission.githubUrl = githubUrl || submission.githubUrl;
     submission.liveDemoUrl = liveDemoUrl || submission.liveDemoUrl;
+    submission.architecture = architecture !== undefined ? architecture : submission.architecture;
+    submission.screenshots = screenshots !== undefined ? screenshots : submission.screenshots;
+    submission.demoVideo = demoVideo !== undefined ? demoVideo : submission.demoVideo;
+    submission.presentationSlides = presentationSlides !== undefined ? presentationSlides : submission.presentationSlides;
+    submission.finalReportPdf = finalReportPdf !== undefined ? finalReportPdf : submission.finalReportPdf;
+    submission.additionalResources = additionalResources !== undefined ? additionalResources : submission.additionalResources;
+    submission.status = status || submission.status;
+
     if (techStack) {
       submission.techStack = Array.isArray(techStack) ? techStack : techStack.split(',').map(t => t.trim());
     }
@@ -124,7 +171,7 @@ exports.updateSubmission = async (req, res) => {
 
 // @desc    Get all submissions for a hackathon
 // @route   GET /api/submissions/hackathon/:hackathonId
-// @access  Private (Organizer, Judge, Admin)
+// @access  Private (Organizer, Judge, Admin, Participant)
 exports.getHackathonSubmissions = async (req, res) => {
   try {
     const hackathon = await Hackathon.findById(req.params.hackathonId);
@@ -132,18 +179,29 @@ exports.getHackathonSubmissions = async (req, res) => {
       return res.status(404).json({ success: false, error: 'Hackathon not found' });
     }
 
-    // Authorization: Must be organizer of this hackathon, Admin, or an assigned Judge
+    // Authorization: Must be organizer, Admin, Judge, or Participant
     const isJudge = hackathon.judges?.includes(req.user.id);
     const isOrganizer = hackathon.organizer.toString() === req.user.id;
     const isAdmin = req.user.role === 'Admin';
+    const isParticipant = req.user.role === 'Participant';
 
-    if (!isOrganizer && !isAdmin && !isJudge) {
+    if (!isOrganizer && !isAdmin && !isJudge && !isParticipant) {
       return res.status(403).json({ success: false, error: 'You are not authorized to view these submissions' });
     }
 
-    const submissions = await Submission.find({ hackathon: req.params.hackathonId })
-      .populate('team', 'name leader members')
-      .populate('submittedBy', 'name email');
+    let submissions;
+    if (isAdmin || isOrganizer || isJudge) {
+      submissions = await Submission.find({ hackathon: req.params.hackathonId })
+        .populate('team', 'name leader members')
+        .populate('submittedBy', 'name email');
+    } else {
+      // Find teams for this participant in this hackathon
+      const userTeams = await Team.find({ hackathon: req.params.hackathonId, members: req.user.id });
+      const teamIds = userTeams.map(t => t._id);
+      submissions = await Submission.find({ hackathon: req.params.hackathonId, team: { $in: teamIds } })
+        .populate('team', 'name leader members')
+        .populate('submittedBy', 'name email');
+    }
 
     return res.status(200).json({ success: true, data: submissions });
   } catch (error) {

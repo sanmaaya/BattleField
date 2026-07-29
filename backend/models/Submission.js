@@ -32,6 +32,30 @@ const submissionSchema = new mongoose.Schema(
       type: [String],
       required: [true, 'Please select the tech stack used']
     },
+    architecture: {
+      type: String,
+      default: ''
+    },
+    screenshots: {
+      type: [String],
+      default: []
+    },
+    demoVideo: {
+      type: String,
+      default: ''
+    },
+    presentationSlides: {
+      type: String,
+      default: ''
+    },
+    finalReportPdf: {
+      type: String,
+      default: ''
+    },
+    additionalResources: {
+      type: String,
+      default: ''
+    },
     team: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Team',
@@ -49,8 +73,8 @@ const submissionSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['Pending', 'Under Review', 'Approved', 'Rejected'],
-      default: 'Pending'
+      enum: ['Draft', 'Submitted', 'Under Review', 'Accepted', 'Rejected', 'Winner'],
+      default: 'Submitted'
     }
   },
   {
