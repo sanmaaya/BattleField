@@ -1,119 +1,185 @@
-# ⚔️ Battlefield: HackVerse Platform
+# ⚔️ Battlefield — The Developer Tournament Arena
 
-Welcome to **Battlefield (HackVerse)**—the premium, high-fidelity developer tournament arena. This platform is designed to make organizing, participating in, and managing hackathons seamless and visually stunning. 
-
-Whether you are a developer looking to form a squad, an organizer hosting the next big tech tournament, or someone exploring active projects, this guide explains everything you need to know about the platform.
+> **The ultimate battleground for developers.** Organize hackathons, form elite squads, compete, and rise up the leaderboard — all wrapped in a premium, cyberpunk-grade interface.
 
 ---
 
-## 🎨 Visual Preview (Theme & Aesthetic)
+## 🌌 Visual Preview
 
-The Battlefield platform has been upgraded with a premium, high-fidelity developer tournament aesthetic. Our design system features:
-- **Clean SaaS Typography**: A modern, high-contrast sans-serif type system (Outfit) replaces retro fonts for a professional tournament environment.
-- **Deep Slate-Emerald Palette**: A custom, extremely dark green-gray slate background (#04070a) coupled with vibrant neon emerald (#00df82) accents and soft green glassmorphism radial glows.
-- **Dynamic Micro-Interactions**: Smooth hover transitions, floating 3D dashboard visualizers, and polished outline interfaces.
+Battlefield has been redesigned with a full **Electric Cyberpunk** theme — deep space black backgrounds, electric indigo/violet card accents, cyan glows, and a grid overlay that makes every page feel alive.
 
-### 1. The Arena (Premium Landing Page)
-The front lobby of the platform where visitors can see live tournament statuses, prize pools, active creator stats, and browse featured hackathons—all styled with a clean neon-green accent glow and a dark grid pattern.
-![Premium Landing Page](./screenshots/landing.png)
+### 🏠 Landing Page — "We Are Battlefield"
+Active tournaments are displayed front and center with rich card layouts, status badges, and smooth hover animations. The featured tournament card uses a deep **indigo-violet** fill for premium contrast.
 
-### 2. High-Tech Split Screen Login (Desktop View)
-Redesigned login and signup page containing a premium cybernetic agent avatar illustration on the left panel, and a clean, user-friendly form on the right.
-![Desktop Login Split](./screenshots/login_split.png)
+![Landing Page](./screenshots/landing.png)
 
-### 3. Fully Responsive Mobile Login
-On smaller screens/mobile devices, the artwork side is hidden, and the form dynamically adapts to fit full-width.
-![Mobile Login Responsive](./screenshots/login_mobile.png)
+### 🔐 Login — Split Screen Terminal
+A premium split-screen login with a cyberpunk avatar on the left panel and a clean, animated form on the right. Social auth buttons (Google, Apple, Facebook) are included.
 
-### 4. Digital Passport (Dashboard HUD)
-Once authenticated, each user receives a custom digital **Access Pass** showing their role classification, secure agent ID, coordinates, and system state, fully aligned with the dark-green theme.
+![Desktop Login](./screenshots/login_split.png)
+
+### 📱 Mobile Login
+The artwork panel collapses gracefully on mobile — just the form, full-width.
+
+![Mobile Login](./screenshots/login_mobile.png)
+
+### 🎖️ Digital Access Pass (Dashboard)
+Once authenticated, your **Digital Passport** shows your role, secure agent ID, coordinates, and system state — styled in the deep indigo palette.
+
 ![Dashboard Pass](./screenshots/dashboard_pass.png)
 
-### 5. Squad Workspace (Coordination Panel)
-Teammates can view their active squads, monitor member approvals, and copy the squad decrypt key to invite others.
+### 🧑‍🤝‍🧑 Squad Workspace (Coordination Panel)
+Form a squad, share your 6-character invite key, monitor team member approvals, and manage your team roster in real time.
+
 ![Squad Workspace](./screenshots/squad_workspace.png)
 
-### 6. Smart Validation (Squad Full Handling)
-The platform enforces strict safety rules: for example, if a team has reached its capacity, other users are blocked from joining to ensure fair play.
-![Squad Capacity Blocked](./screenshots/squad_full_error.png)
+### 🚫 Smart Validation — Squad Full Handling
+The platform enforces fair-play rules. When a squad is full, new applicants are blocked with a clear error state.
+
+![Squad Full](./screenshots/squad_full_error.png)
+
+---
+
+## 🎨 Design System
+
+| Token | Value | Usage |
+|---|---|---|
+| **Primary Bg** | `#030712` (slate-950) | Page backgrounds |
+| **Featured Card** | `#1e1b4b` (indigo-950) | Highlighted tournament card |
+| **Accent** | `#6366f1` (indigo-500) | Buttons, borders, glows |
+| **Cyber Glow** | `#00f0ff` (electric cyan) | Hover effects, spinners |
+| **Text Primary** | `#ffffff` | Headings |
+| **Text Muted** | `#64748b` (slate-500) | Subtext, metadata |
+| **Font** | `Outfit` (Google Fonts) | All UI text |
 
 ---
 
 ## 👥 User Roles
 
-Battlefield supports four dedicated classifications:
-1. **Participant (Hacker)**: Browse events, create new squads, invite teammates, or join existing teams using secure 6-character decrypt keys.
-2. **Organizer (Host)**: Configure new hackathons (theme, deadlines, team limits, judging criteria), toggle registrations, and approve/reject squad entry statuses.
-3. **Judge (Reviewer)**: Assigned to evaluate submissions based on set criteria (e.g., complexity, UI/UX, scalability).
-4. **Admin**: Super-user terminal containing access to all platform parameters.
+| Role | Description |
+|---|---|
+| **Participant** | Browse events, form squads, join via invite codes, submit projects |
+| **Organizer** | Create & configure hackathons, manage registrations, approve squads |
+| **Judge** | Evaluate submissions against defined criteria (complexity, UI/UX, impact) |
+| **Admin** | Full platform access — manage users, events, and system configuration |
 
 ---
 
-## ⚙️ Workflows & User Flows
+## ⚙️ Platform Workflows
 
-Here is how different users interact with the website:
+### Participant Flow
+```
+Land on Homepage ➔ Login / Sign Up ➔ Receive Digital Access Pass
+                                               │
+                                               ▼
+  Squad Workspace ◀── Create Squad OR Join via Invite Code ◀── Browse Active Tournaments
+```
 
-### 1. Participant (Hacker) Flow
-```
-[ Land on Homepage ] ➔ [ Access Terminal (Login/Signup) ] ➔ [ Receive Access Pass ]
-                                                                       │
-                                                                       ▼
-[ Access Team Workspace ] ◀── [ Register: Create Squad OR Input Invite Code ] ◀── [ Browse Arena Catalog ]
-```
-* **Step A**: Sign up/Log in to receive your digital identification pass.
-* **Step B**: Browse active tournaments in the **Arena**.
-* **Step C**: Create your own squad (as the Leader) or enter an invite code (e.g. `F17D9A`) to join your teammate's squad.
-* **Step D**: Manage your team members in the **Squad Coordination** panel.
+- Browse active tournaments on the Landing Page
+- Register and get your **Digital Passport**
+- Create a squad (you become the Leader) or join via a 6-char invite code
+- Manage your squad from the Squad Coordination panel
+- Submit your project before the deadline
 
-### 2. Organizer Flow
+### Organizer Flow
 ```
-[ Create Account (Organizer) ] ➔ [ Access Organizer Console ]
-                                         │
-                                         ▼
-[ Approve/Reject Registered Teams ] ◀── [ Create & Configure Hackathon Event ] ➔ [ Toggle Registration ON/OFF ]
+Create Organizer Account ➔ Organizer Console
+                                    │
+                                    ▼
+  Approve / Reject Squads ◀── Create & Configure Event ➔ Toggle Registration ON/OFF
 ```
-* **Step A**: Log in and enter the **Organizer Console**.
-* **Step B**: Click **Create Hackathon** and fill in key details (theme, timeline, max squad size, venue, and criteria).
-* **Step C**: Open/Close registration with a single click.
-* **Step D**: Monitor incoming squads and change their registration state to **Approved** or **Rejected**.
+
+- Log in → enter the **Organizer Console**
+- Create a hackathon with theme, timeline, team limits, venue, and judging criteria
+- Open/close registration with one click
+- Monitor and approve/reject incoming squads
 
 ---
 
-## 🚀 Running Battlefield Locally
-
-To start the platform on your own computer:
+## 🚀 Running Locally
 
 ### Prerequisites
-- Install **Node.js** (v18 or above)
-- Install **MongoDB** (Ensure local MongoDB is running on port `27017`)
+- **Node.js** v18+
+- **MongoDB** — either local (`mongodb://127.0.0.1:27017`) or MongoDB Atlas (set `MONGO_URI` in `backend/.env`)
 
-### Simple Startup Steps
+### 1. Install All Dependencies
+```bash
+npm run install:all
+```
 
-1. **Install Dependencies**:
-   Open a terminal in the project root folder and run:
-   ```bash
-   npm run install:all
-   ```
-   *(This automatically downloads all required files for both the frontend website and backend server).*
+### 2. Configure Environment
+Create or edit `backend/.env`:
+```env
+PORT=5000
+JWT_SECRET=your_jwt_secret_here
+NODE_ENV=development
+MONGO_URI=mongodb://127.0.0.1:27017/battlefield
+# OR for Atlas:
+# MONGO_URI=mongodb+srv://<user>:<password>@cluster0.mongodb.net/?appName=Cluster0
+```
 
-2. **Seed Sample Data**:
-   To populate the system with preconfigured hackathons and test users, run:
-   ```bash
-   cd backend
-   node seedTestDB.js
-   cd ..
-   ```
+### 3. Seed Sample Data
+```bash
+cd backend
+node seedTestDB.js
+cd ..
+```
 
-3. **Start Development Terminal**:
-   From the main folder, run:
-   ```bash
-   npm run dev
-   ```
-   - Your web page will launch on: **`http://localhost:5173`**
-   - The backend database connector will launch on: **`http://localhost:5000`**
+### 4. Start the Dev Server
+```bash
+npm run dev
+```
 
-### Test Accounts
-You can log in immediately using these pre-seeded credentials:
-- **Alice Participant (Hacker)**: `alice@example.com` // `password123`
-- **Bob Participant (Hacker)**: `bob@example.com` // `password123`
-- **Organizer**: `organizer@example.com` // `password123`
+| Service | URL |
+|---|---|
+| Frontend (React + Vite) | http://localhost:5173 |
+| Backend (Express API) | http://localhost:5000 |
+
+---
+
+## 🧪 Test Accounts
+
+Pre-seeded credentials ready to use immediately:
+
+| Role | Email | Password |
+|---|---|---|
+| Participant | `alice@example.com` | `password123` |
+| Participant | `bob@example.com` | `password123` |
+| Organizer | `organizer@example.com` | `password123` |
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 18, Vite, Tailwind CSS |
+| **Backend** | Node.js, Express.js |
+| **Database** | MongoDB (Mongoose ODM) |
+| **Auth** | JWT (JSON Web Tokens) |
+| **UI Icons** | React Icons |
+| **Font** | Outfit (Google Fonts) |
+
+---
+
+## 📁 Project Structure
+
+```
+Battlefield/
+├── frontend/            # React + Vite app
+│   └── src/
+│       ├── components/  # Header, Footer, reusable UI
+│       ├── pages/       # Landing, Login, Signup, Dashboard, etc.
+│       ├── context/     # AuthContext
+│       └── services/    # Axios API service
+├── backend/             # Express REST API
+│   ├── models/          # Mongoose schemas
+│   ├── routes/          # API route handlers
+│   ├── middleware/       # Auth middleware
+│   └── seedTestDB.js    # Database seeder
+└── screenshots/         # Platform preview images
+```
+
+---
+
+<p align="center">Made with ⚡ by the Battlefield Team</p>
