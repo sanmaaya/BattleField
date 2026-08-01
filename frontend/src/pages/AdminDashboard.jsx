@@ -90,7 +90,7 @@ const AdminDashboard = () => {
   const sections = ['Analytics', 'Organizer Approvals', 'User Management', 'Hackathons'];
 
   return (
-    <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative flex flex-col">
+    <div className="min-h-screen bg-slate-950 text-white cyber-bg grid-bg relative flex flex-col">
       <nav className="border-b border-white/5 bg-slate-950/40 backdrop-blur-md px-6 py-4 flex items-center justify-between z-10">
         <div className="flex items-center gap-3">
           <Link to="/" className="text-2xl font-black bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent tracking-widest font-mono">

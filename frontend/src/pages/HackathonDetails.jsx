@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import API from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 const HackathonDetails = () => {
   const { id } = useParams();
@@ -128,7 +130,7 @@ const HackathonDetails = () => {
 
   if (loading) {
     return (
-      <div className="flex h-screen w-screen flex-col items-center justify-center bg-[#03060f] text-white">
+      <div className="flex h-screen w-screen flex-col items-center justify-center bg-slate-950 text-white">
         <div className="h-12 w-12 animate-spin rounded-full border-t-2 border-indigo-500"></div>
         <p className="mt-4 text-slate-400 font-mono text-xs uppercase tracking-widest">FETCHING_CONFIG // HACKVERSE_SYSTEM</p>
       </div>
@@ -137,7 +139,7 @@ const HackathonDetails = () => {
 
   if (error || !hackathon) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#03060f] px-4 text-center text-white cyber-bg">
+      <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 text-center text-white cyber-bg">
         <div className="rounded-xl border border-red-950 bg-red-950/20 p-8 max-w-md">
           <h2 className="text-xl font-bold uppercase text-red-400 mb-2">Error Loading Event</h2>
           <p className="text-slate-400 mb-6 font-mono text-xs">[ERROR] // {error || 'Hackathon not found'}</p>
@@ -157,8 +159,10 @@ const HackathonDetails = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative">
-      {/* Top navigation */}
+    <div className="min-h-screen bg-slate-950 text-white cyber-bg grid-bg relative flex flex-col justify-between">
+      <div>
+        <Header />
+        {/* Top navigation */}
       <nav className="border-b border-white/5 bg-slate-950/40 backdrop-blur-md px-6 py-4 flex items-center justify-between">
         <Link to="/hackathons" className="text-xs text-indigo-400 hover:text-indigo-300 font-bold uppercase tracking-widest font-mono">
           ← Back to Arena
@@ -613,6 +617,8 @@ const HackathonDetails = () => {
           </div>
         </div>
       )}
+      </div>
+      <Footer />
     </div>
   );
 };

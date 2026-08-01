@@ -50,7 +50,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#03060f] text-white flex cyber-bg grid-bg relative overflow-hidden">
+    <div className="min-h-screen bg-slate-950 text-white flex cyber-bg grid-bg relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 blur-[130px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/10 blur-[130px] rounded-full pointer-events-none"></div>
 

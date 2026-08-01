@@ -144,7 +144,7 @@ const SubmissionPage = () => {
 
   if (loading) {
     return (
-      <div className="flex h-screen w-screen flex-col items-center justify-center bg-[#03060f] text-white">
+      <div className="flex h-screen w-screen flex-col items-center justify-center bg-slate-950 text-white">
         <div className="h-12 w-12 animate-spin rounded-full border-t-2 border-indigo-500"></div>
         <p className="mt-4 text-xs font-mono tracking-widest text-slate-550">SYS_CONNECTING // SECURING_TUNNEL</p>
       </div>
@@ -153,7 +153,7 @@ const SubmissionPage = () => {
 
   if (error && !myTeam) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#03060f] text-white cyber-bg px-4">
+      <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white cyber-bg px-4">
         <div className="rounded-2xl border border-red-950 bg-red-950/20 p-8 max-w-md text-center">
           <h2 className="text-xl font-bold uppercase text-red-400 mb-2">Access Denied</h2>
           <p className="text-slate-400 text-xs font-mono mb-6">[SYS_ALERT] // {error}</p>
@@ -166,7 +166,7 @@ const SubmissionPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative">
+    <div className="min-h-screen bg-slate-950 text-white cyber-bg grid-bg relative">
       <nav className="border-b border-white/5 bg-slate-950/40 backdrop-blur-md px-6 py-4 flex items-center justify-between">
         <Link to="/teams/my" className="text-xs text-indigo-400 hover:text-indigo-300 font-bold uppercase tracking-widest font-mono">
           ← Cancel and Return

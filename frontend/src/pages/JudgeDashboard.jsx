@@ -130,7 +130,7 @@ const JudgeDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative">
+    <div className="min-h-screen bg-slate-950 text-white cyber-bg grid-bg relative">
       <nav className="border-b border-white/5 bg-slate-950/40 backdrop-blur-md px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link to="/" className="text-2xl font-black bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent tracking-widest font-mono">

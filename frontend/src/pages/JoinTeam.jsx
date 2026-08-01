@@ -36,7 +36,7 @@ const JoinTeam = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#03060f] cyber-bg grid-bg px-4 relative">
+    <div className="flex min-h-screen items-center justify-center bg-slate-950 cyber-bg grid-bg px-4 relative">
       {/* Background decoration */}
       <div className="absolute top-1/4 left-1/4 h-80 w-80 -translate-x-1/2 bg-indigo-650/15 blur-[130px] pointer-events-none rounded-full"></div>
       <div className="absolute bottom-1/4 right-1/4 h-80 w-80 translate-x-1/2 bg-purple-650/15 blur-[130px] pointer-events-none rounded-full"></div>

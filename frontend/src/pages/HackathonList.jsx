@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import API from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 const HackathonList = () => {
   const { user } = useAuth();
@@ -56,43 +58,9 @@ const HackathonList = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative">
-      {/* Top Navbar */}
-      <nav className="border-b border-white/5 bg-slate-950/40 backdrop-blur-md px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link to="/" className="text-2xl font-black bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent tracking-widest font-mono">
-            HACKVERSE
-          </Link>
-          <span className="px-2 py-0.5 rounded text-[10px] bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-bold uppercase tracking-wider font-mono">
-            ARENA
-          </span>
-        </div>
-        <div className="flex items-center gap-4">
-          {user && (user.role === 'Organizer' || user.role === 'Admin') && (
-            <Link
-              to="/manage-hackathons"
-              className="rounded-lg bg-gradient-to-r from-indigo-500 to-purple-650 px-4 py-2 text-xs font-bold text-white transition-all shadow-md"
-            >
-              Organizer Console
-            </Link>
-          )}
-          {user ? (
-            <Link
-              to="/dashboard"
-              className="rounded-lg bg-slate-900 border border-white/10 px-4 py-2 text-xs font-bold text-slate-200 transition-all hover:bg-slate-800"
-            >
-              Dashboard
-            </Link>
-          ) : (
-            <Link
-              to="/login"
-              className="rounded-lg bg-gradient-to-r from-indigo-500 to-purple-650 px-4 py-2 text-xs font-bold text-white transition-all"
-            >
-              Access Terminal
-            </Link>
-          )}
-        </div>
-      </nav>
+    <div className="min-h-screen bg-slate-950 text-white cyber-bg grid-bg relative flex flex-col justify-between">
+      <div>
+        <Header />
 
       {/* Main Workspace */}
       <main className="max-w-6xl mx-auto px-6 py-12">
@@ -219,6 +187,8 @@ const HackathonList = () => {
           </div>
         )}
       </main>
+      </div>
+      <Footer />
     </div>
   );
 };

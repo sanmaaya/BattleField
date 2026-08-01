@@ -6,11 +6,16 @@ Whether you are a developer looking to form a squad, an organizer hosting the ne
 
 ---
 
-## 🎨 Visual Preview (Screenshots)
+## 🎨 Visual Preview (Theme & Aesthetic)
 
-### 1. The Arena (Futuristic Landing Page)
-This is the front lobby of the platform where visitors can see live tournament statuses, prize pools, active hacker stats, and browse featured hackathons.
-![Futuristic Landing Page](./screenshots/landing.png)
+The Battlefield platform has been upgraded with a premium, high-fidelity developer tournament aesthetic. Our design system features:
+- **Clean SaaS Typography**: A modern, high-contrast sans-serif type system (Outfit) replaces retro fonts for a professional tournament environment.
+- **Deep Slate-Emerald Palette**: A custom, extremely dark green-gray slate background (#04070a) coupled with vibrant neon emerald (#00df82) accents and soft green glassmorphism radial glows.
+- **Dynamic Micro-Interactions**: Smooth hover transitions, floating 3D dashboard visualizers, and polished outline interfaces.
+
+### 1. The Arena (Premium Landing Page)
+The front lobby of the platform where visitors can see live tournament statuses, prize pools, active creator stats, and browse featured hackathons—all styled with a clean neon-green accent glow and a dark grid pattern.
+![Premium Landing Page](./screenshots/landing.png)
 
 ### 2. High-Tech Split Screen Login (Desktop View)
 Redesigned login and signup page containing a premium cybernetic agent avatar illustration on the left panel, and a clean, user-friendly form on the right.
@@ -21,7 +26,7 @@ On smaller screens/mobile devices, the artwork side is hidden, and the form dyna
 ![Mobile Login Responsive](./screenshots/login_mobile.png)
 
 ### 4. Digital Passport (Dashboard HUD)
-Once authenticated, each user receives a custom retro-futuristic digital **Access Pass** showing their role classification, secure agent ID, coordinates, and system state.
+Once authenticated, each user receives a custom digital **Access Pass** showing their role classification, secure agent ID, coordinates, and system state, fully aligned with the dark-green theme.
 ![Dashboard Pass](./screenshots/dashboard_pass.png)
 
 ### 5. Squad Workspace (Coordination Panel)

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { FaGoogle, FaApple, FaFacebookF, FaEnvelope, FaLock } from 'react-icons/fa';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -50,7 +52,10 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#03060f] flex items-center justify-center p-4 md:p-8 cyber-bg grid-bg relative">
+    <div className="min-h-screen bg-slate-950 text-white cyber-bg grid-bg relative flex flex-col justify-between">
+      <div>
+        <Header />
+        <div className="flex items-center justify-center p-4 md:p-8 py-20 relative">
       {/* Background glow filters */}
       <div className="absolute top-1/3 left-1/4 h-96 w-96 bg-indigo-500/10 blur-[130px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-1/3 right-1/4 h-96 w-96 bg-purple-500/10 blur-[130px] rounded-full pointer-events-none"></div>
@@ -185,6 +190,9 @@ const Login = () => {
         </div>
 
       </div>
+      </div>
+      </div>
+      <Footer />
     </div>
   );
 };

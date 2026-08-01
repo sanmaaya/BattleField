@@ -127,7 +127,7 @@ const ParticipantProfile = () => {
 
   if (loading) {
     return (
-      <div className="flex h-screen w-screen flex-col items-center justify-center bg-[#03060f] text-white font-mono">
+      <div className="flex h-screen w-screen flex-col items-center justify-center bg-slate-950 text-white font-mono">
         <div className="h-12 w-12 animate-spin rounded-full border-t-2 border-indigo-500"></div>
         <p className="mt-4 text-xs font-mono tracking-widest text-slate-500">SYS_CONNECTING // SECURING_PROFILE_TUNNEL</p>
       </div>
@@ -135,7 +135,7 @@ const ParticipantProfile = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative font-mono text-xs">
+    <div className="min-h-screen bg-slate-950 text-white cyber-bg grid-bg relative font-mono text-xs">
       <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 blur-[130px] rounded-full pointer-events-none"></div>
 
       <nav className="border-b border-white/5 bg-slate-950/40 backdrop-blur-md px-6 py-4 flex items-center justify-between">

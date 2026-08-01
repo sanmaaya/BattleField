@@ -72,8 +72,8 @@ const seed = async () => {
     });
     console.log('Users seeded.');
 
-    // Create Hackathon
-    console.log('Seeding Hackathon...');
+    // Create Hackathons
+    console.log('Seeding Hackathons...');
     const hackathon = await Hackathon.create({
       title: 'Mega Hackathon 2026',
       description: 'The ultimate battlefield for AI developers. Showcase your agents and deep learning pipelines.',
@@ -86,9 +86,46 @@ const seed = async () => {
       minTeamSize: 1,
       maxTeamSize: 2,
       isRegistrationOpen: true,
+      isDraft: false,
+      publishingFeePaid: true,
       judges: [judge._id] // Assign the judge
     });
-    console.log('Hackathon seeded:', hackathon.title);
+
+    const hackathon2 = await Hackathon.create({
+      title: 'Cyber Defend Arena',
+      description: 'Test your security systems, identify system vulnerabilities, and implement robust defense agents.',
+      theme: 'Security',
+      startDate: new Date('2026-08-01T09:00:00Z'),
+      endDate: new Date('2026-09-10T18:00:00Z'),
+      registrationDeadline: new Date('2026-08-30T23:59:59Z'),
+      mode: 'Online',
+      organizer: organizer._id,
+      minTeamSize: 2,
+      maxTeamSize: 4,
+      isRegistrationOpen: true,
+      isDraft: false,
+      publishingFeePaid: true,
+      judges: [judge._id]
+    });
+
+    const hackathon3 = await Hackathon.create({
+      title: 'EcoWeb HackVerse',
+      description: 'Build carbon-conscious web applications, design energy-efficient frontend pipelines, and calculate digital foot-printing.',
+      theme: 'Web3',
+      startDate: new Date('2026-08-10T09:00:00Z'),
+      endDate: new Date('2026-09-15T18:00:00Z'),
+      registrationDeadline: new Date('2026-09-05T23:59:59Z'),
+      mode: 'Offline',
+      location: 'San Francisco, CA',
+      organizer: organizer._id,
+      minTeamSize: 1,
+      maxTeamSize: 3,
+      isRegistrationOpen: true,
+      isDraft: false,
+      publishingFeePaid: true,
+      judges: [judge._id]
+    });
+    console.log('Hackathons seeded successfully.');
 
     // Create a seed team for Alice and Bob
     console.log('Seeding Team...');

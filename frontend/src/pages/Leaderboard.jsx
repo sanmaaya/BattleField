@@ -45,7 +45,7 @@ const Leaderboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#03060f] text-white cyber-bg grid-bg relative">
+    <div className="min-h-screen bg-slate-950 text-white cyber-bg grid-bg relative">
       <nav className="border-b border-white/5 bg-slate-950/40 backdrop-blur-md px-6 py-4 flex items-center justify-between">
         <Link to="/hackathons" className="text-xs text-indigo-400 hover:text-indigo-300 font-bold uppercase tracking-widest font-mono">
           ← Back to Arena
