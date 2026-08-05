@@ -256,19 +256,19 @@ const HackathonDetails = () => {
           </div>
         )}
 
-        <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-8 backdrop-blur-md shadow-2xl relative overflow-hidden z-10">
+        <div className="rounded-2xl border border-white/15 bg-slate-900/90 p-8 backdrop-blur-md shadow-2xl relative overflow-hidden z-10">
           <div className="scanline" />
 
           {/* Cyberpunk Visual Banner Artwork */}
-          <div className="relative h-48 w-full -mx-8 -mt-8 mb-8 bg-slate-900 border-b border-white/10 flex items-end p-6 overflow-hidden">
+          <div className="relative h-48 w-full -mx-8 -mt-8 mb-8 bg-gradient-to-r from-indigo-950 via-slate-900 to-purple-950 border-b border-indigo-500/25 flex items-end p-6 overflow-hidden">
             {/* Ambient Background Grid & Glows */}
             <div 
-              className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 mix-blend-lighten pointer-events-none"
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40 mix-blend-lighten pointer-events-none"
               style={{ backgroundImage: 'url("/hackathon_battlefield.png")' }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent pointer-events-none" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,transparent_30%,#020617_95%)] pointer-events-none" />
-            <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-500/10 blur-3xl pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/35 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,transparent_30%,#0f172a_95%)] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-500/15 blur-3xl pointer-events-none" />
             
             <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end w-full gap-4">
               <div>
@@ -318,30 +318,30 @@ const HackathonDetails = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8 z-10 relative">
             
             {/* CARD 1: 🏆 Prize Pool & Entry Fee */}
-            <div className="rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-6 space-y-4">
+            <div className="rounded-2xl border border-yellow-500/35 bg-slate-950/60 p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-all hover:border-yellow-500/50 hover:shadow-[0_0_15px_rgba(234,179,8,0.1)]">
               <div className="flex items-center justify-between border-b border-yellow-500/10 pb-2">
                 <span className="text-[10px] font-bold text-yellow-400 font-mono uppercase tracking-widest">// PRIZES & ENTRY</span>
                 <span className="text-yellow-400">🏆</span>
               </div>
               <div className="space-y-1">
-                <span className="block text-[9px] uppercase tracking-wider text-slate-500 font-mono">GRAND PRIZE POOL</span>
+                <span className="block text-[9px] uppercase tracking-wider text-slate-400 font-mono">GRAND PRIZE POOL</span>
                 <span className="text-2xl font-black text-white font-mono tracking-tight leading-tight block">
                   {hackathon.grandPrize || '$5,000 USD Equivalent'}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div>
-                  <span className="block text-[9px] uppercase tracking-wider text-slate-500 font-mono">ENTRY FEE</span>
+                  <span className="block text-[9px] uppercase tracking-wider text-slate-400 font-mono">ENTRY FEE</span>
                   <span className={`text-sm font-extrabold font-mono ${hackathon.entryFee ? 'text-yellow-400' : 'text-emerald-400'}`}>
                     {hackathon.entryFee ? `₹${hackathon.entryFee}` : 'FREE ENTRY'}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[9px] uppercase tracking-wider text-slate-500 font-mono">SPONSORS</span>
+                  <span className="block text-[9px] uppercase tracking-wider text-slate-400 font-mono">SPONSORS</span>
                   <div className="flex flex-wrap gap-1 mt-1">
                     {hackathon.sponsors?.length > 0 ? (
                       hackathon.sponsors.map((s, idx) => (
-                        <span key={idx} className="text-[8px] font-mono text-slate-350 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">
+                        <span key={idx} className="text-[8px] font-mono text-slate-300 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">
                           {s}
                         </span>
                       ))
@@ -354,23 +354,23 @@ const HackathonDetails = () => {
             </div>
 
             {/* CARD 2: 📅 Timeline & Schedule */}
-            <div className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6 space-y-4">
+            <div className="rounded-2xl border border-blue-500/35 bg-slate-950/60 p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-all hover:border-blue-500/50 hover:shadow-[0_0_15px_rgba(59,130,246,0.1)]">
               <div className="flex items-center justify-between border-b border-blue-500/10 pb-2">
                 <span className="text-[10px] font-bold text-blue-400 font-mono uppercase tracking-widest">// SCHEDULE & TIMELINE</span>
                 <span className="text-blue-400">📅</span>
               </div>
               <div className="space-y-3 font-mono text-xs">
                 <div>
-                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider">REGISTRATION DEADLINE</span>
+                  <span className="text-slate-400 block text-[9px] uppercase tracking-wider">REGISTRATION DEADLINE</span>
                   <span className="text-white font-bold">{formatDate(hackathon.registrationDeadline)}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <span className="text-slate-500 block text-[9px] uppercase tracking-wider">STARTS</span>
+                    <span className="text-slate-400 block text-[9px] uppercase tracking-wider">STARTS</span>
                     <span className="text-slate-300 font-bold text-[11px]">{formatDate(hackathon.startDate)}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block text-[9px] uppercase tracking-wider">ENDS</span>
+                    <span className="text-slate-400 block text-[9px] uppercase tracking-wider">ENDS</span>
                     <span className="text-slate-300 font-bold text-[11px]">{formatDate(hackathon.endDate)}</span>
                   </div>
                 </div>
@@ -378,22 +378,22 @@ const HackathonDetails = () => {
             </div>
 
             {/* CARD 3: 📍 Venue & Logistics */}
-            <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6 space-y-4">
+            <div className="rounded-2xl border border-emerald-500/35 bg-slate-950/60 p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-all hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.1)]">
               <div className="flex items-center justify-between border-b border-emerald-500/10 pb-2">
                 <span className="text-[10px] font-bold text-emerald-400 font-mono uppercase tracking-widest">// PLACE & MODE</span>
                 <span className="text-emerald-400">📍</span>
               </div>
               <div className="space-y-3 font-mono text-xs">
                 <div>
-                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider">TOURNAMENT FORMAT</span>
+                  <span className="text-slate-400 block text-[9px] uppercase tracking-wider">TOURNAMENT FORMAT</span>
                   <span className="text-white font-bold uppercase tracking-wider text-sm flex items-center gap-1.5 mt-0.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     {hackathon.mode} Mode
                   </span>
                 </div>
                 {hackathon.mode === 'Offline' && (
                   <div>
-                    <span className="text-slate-500 block text-[9px] uppercase tracking-wider">VENUE LOCATION</span>
+                    <span className="text-slate-400 block text-[9px] uppercase tracking-wider">VENUE LOCATION</span>
                     <span className="text-slate-300 font-extrabold">{hackathon.location || 'Announced soon'}</span>
                   </div>
                 )}
@@ -401,18 +401,18 @@ const HackathonDetails = () => {
             </div>
 
             {/* CARD 4: 👥 Squad capacity & Eligibility */}
-            <div className="rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-6 space-y-4">
+            <div className="rounded-2xl border border-indigo-500/35 bg-slate-950/60 p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-all hover:border-indigo-500/50 hover:shadow-[0_0_15px_rgba(99,102,241,0.1)]">
               <div className="flex items-center justify-between border-b border-indigo-500/10 pb-2">
                 <span className="text-[10px] font-bold text-indigo-400 font-mono uppercase tracking-widest">// PEOPLE & SQUAD INFO</span>
                 <span className="text-indigo-400">👥</span>
               </div>
               <div className="grid grid-cols-2 gap-4 font-mono text-xs">
                 <div>
-                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider">SQUAD LIMITS</span>
+                  <span className="text-slate-400 block text-[9px] uppercase tracking-wider">SQUAD LIMITS</span>
                   <span className="text-white font-extrabold text-sm">{hackathon.minTeamSize} to {hackathon.maxTeamSize} Members</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider">ELIGIBILITY</span>
+                  <span className="text-slate-400 block text-[9px] uppercase tracking-wider">ELIGIBILITY</span>
                   <span className="text-indigo-300 font-extrabold">
                     {hackathon.eligibility?.collegeOnly ? 'College Only' : 'Open to All'}
                   </span>
@@ -420,7 +420,7 @@ const HackathonDetails = () => {
               </div>
               {hackathon.eligibility?.requiredSkills?.length > 0 && (
                 <div>
-                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider font-mono">RECOMMENDED SKILLS</span>
+                  <span className="text-slate-400 block text-[9px] uppercase tracking-wider font-mono">RECOMMENDED SKILLS</span>
                   <div className="flex flex-wrap gap-1 mt-1">
                     {hackathon.eligibility.requiredSkills.map((s, idx) => (
                       <span key={idx} className="text-[9px] font-mono text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded">

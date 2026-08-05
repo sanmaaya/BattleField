@@ -217,14 +217,14 @@ const Landing = () => {
   const enriched = hackathons.map(h => ({ ...h, _status: computeStatus(h) }));
 
   const tabs = [
-    { id: 'all',       label: 'All Tournaments', count: enriched.length },
-    { id: 'Ongoing',   label: '⚡ Live Now',      count: enriched.filter(h => h._status === 'Ongoing').length },
-    { id: 'Upcoming',  label: '🔔 Upcoming',      count: enriched.filter(h => h._status === 'Upcoming').length },
-    { id: 'Completed', label: '🏆 Past Events',   count: enriched.filter(h => h._status === 'Completed').length },
+    { id: 'all',       label: 'Active Tournaments', count: enriched.filter(h => h._status !== 'Completed').length },
+    { id: 'Ongoing',   label: '⚡ Live Now',        count: enriched.filter(h => h._status === 'Ongoing').length },
+    { id: 'Upcoming',  label: '🔔 Upcoming',        count: enriched.filter(h => h._status === 'Upcoming').length },
+    { id: 'Completed', label: '🏆 Past Events',     count: enriched.filter(h => h._status === 'Completed').length },
   ];
 
   const filtered = enriched
-    .filter(h => activeTab === 'all' || h._status === activeTab)
+    .filter(h => (activeTab === 'all' ? h._status !== 'Completed' : h._status === activeTab))
     .filter(h =>
       !search ||
       h.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -379,7 +379,7 @@ const Landing = () => {
               <>
                 {/* Group by status when showing all */}
                 {activeTab === 'all' ? (
-                  ['Ongoing', 'Upcoming', 'Completed'].map(status => {
+                  ['Ongoing', 'Upcoming'].map(status => {
                     const group = filtered.filter(h => h._status === status);
                     if (!group.length) return null;
                     const labels = { Ongoing: '⚡ Live Now', Upcoming: '🔔 Upcoming', Completed: '🏆 Past Events' };

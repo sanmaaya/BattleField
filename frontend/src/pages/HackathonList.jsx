@@ -28,7 +28,11 @@ const HackathonList = () => {
 
       const response = await API.get('/hackathons', { params });
       if (response.data.success) {
-        setHackathons(response.data.data);
+        let data = response.data.data;
+        if (!status) {
+          data = data.filter(h => h.status !== 'Completed');
+        }
+        setHackathons(data);
       }
     } catch (err) {
       console.warn('API error fetching hackathons, falling back to static data:', err);
@@ -44,6 +48,8 @@ const HackathonList = () => {
       }
       if (status) {
         filtered = filtered.filter(h => h.status === status);
+      } else {
+        filtered = filtered.filter(h => h.status !== 'Completed');
       }
       if (mode) {
         filtered = filtered.filter(h => h.mode === mode);
@@ -116,7 +122,7 @@ const HackathonList = () => {
             onChange={(e) => setStatus(e.target.value)}
             className="rounded-xl border border-white/10 bg-slate-900/40 px-4 py-3 text-xs text-slate-400 focus:border-indigo-500 focus:outline-none font-mono"
           >
-            <option value="" className="bg-slate-950 text-white">All Statuses</option>
+            <option value="" className="bg-slate-950 text-white">Active Tournaments</option>
             <option value="Upcoming" className="bg-slate-950 text-white">Upcoming</option>
             <option value="Ongoing" className="bg-slate-950 text-white">Ongoing</option>
             <option value="Completed" className="bg-slate-950 text-white">Completed</option>
