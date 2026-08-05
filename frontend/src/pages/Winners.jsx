@@ -223,12 +223,14 @@ const Winners = () => {
 
         <main className="max-w-7xl mx-auto px-6 py-12">
           {/* Page Title Header */}
-          <div className="border-b border-white/5 pb-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="border-b border-white/10 pb-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="text-[10px] font-bold text-yellow-400 font-mono uppercase tracking-widest">// ARCHIVE_HALL_OF_FAME</span>
-              <h1 className="text-4xl font-black uppercase tracking-tight text-white mt-2">Legendary Champions</h1>
-              <p className="text-xs text-slate-400 font-mono uppercase tracking-widest mt-1">
-                // Tracking victorious code bases and squads since Genesis 2024
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[9px] font-mono uppercase tracking-wider mb-2">
+                🏆 CHAMPION ACCLAIMS
+              </span>
+              <h1 className="text-4xl font-extrabold tracking-tight text-white mt-1">Hall of Fame</h1>
+              <p className="text-sm text-slate-400 mt-2 max-w-2xl leading-relaxed font-sans">
+                Celebrating the outstanding teams, developers, and projects that conquered the Battlefield arenas and claimed the grand prizes.
               </p>
             </div>
 
@@ -263,78 +265,77 @@ const Winners = () => {
               {filteredWinners.map(w => (
                 <div 
                   key={w.id}
-                  className="group relative rounded-2xl border border-white/10 bg-slate-900/20 hover:bg-slate-900/30 p-6 flex flex-col justify-between transition-all duration-300 hover:scale-[1.01] hover:border-yellow-500/25"
+                  className="group relative rounded-2xl border border-amber-500/15 bg-slate-900/60 p-6 flex flex-col justify-between transition-all duration-300 hover:scale-[1.01] hover:border-amber-500/30 hover:shadow-[0_10px_30px_rgba(245,158,11,0.05)] relative overflow-hidden"
                 >
                   {/* Decorative neon top border block */}
-                  <div className="absolute top-0 left-6 right-6 h-[2px] bg-gradient-to-r from-transparent via-yellow-500/40 to-transparent pointer-events-none" />
+                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-amber-500/40 to-transparent pointer-events-none" />
 
                   <div>
                     {/* Header: Event details */}
-                    <div className="flex justify-between items-start gap-2 mb-4">
+                    <div className="flex justify-between items-start gap-3 mb-4">
                       <div>
-                        <span className="text-[9px] font-bold text-slate-500 font-mono uppercase tracking-widest">
-                          {new Date(w.endDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} // {w.theme}
+                        <span className="text-[10px] font-semibold text-amber-400 font-mono uppercase tracking-wider">
+                          {new Date(w.endDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })} | {w.theme}
                         </span>
-                        <h3 className="text-lg font-black uppercase text-slate-200 mt-0.5 font-sans tracking-wide">
+                        <h3 className="text-xl font-bold uppercase text-white mt-1 leading-tight font-sans">
                           {w.title}
                         </h3>
                       </div>
-                      <span className="text-[10px] font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 px-2 py-0.5 rounded font-mono uppercase">
+                      <span className="text-[10px] font-bold text-slate-400 bg-white/5 border border-white/10 px-2 py-0.5 rounded font-mono uppercase">
                         Concluded
                       </span>
                     </div>
 
                     {/* Prize detail */}
-                    <div className="mb-5 p-3 rounded-xl border border-yellow-500/20 bg-yellow-500/5 flex items-center gap-2">
-                      <span className="text-yellow-400 text-xs">🏆</span>
+                    <div className="mb-6 p-3 rounded-xl border border-amber-500/20 bg-amber-500/5 flex items-center gap-3">
+                      <span className="text-amber-400 text-lg">🏆</span>
                       <div>
-                        <span className="block text-[8px] uppercase tracking-wider text-slate-500 font-mono">GRAND PRIZE DISTRIBUTED</span>
-                        <span className="text-xs font-bold text-yellow-350 font-mono leading-none">{w.grandPrize}</span>
+                        <span className="block text-[8px] uppercase tracking-wider text-slate-400 font-mono">GRAND PRIZE POOL</span>
+                        <span className="text-sm font-extrabold text-amber-300 font-mono leading-none">{w.grandPrize}</span>
                       </div>
                     </div>
 
                     {/* Champion Squad dossier card */}
-                    <div className="rounded-xl border border-white/10 bg-slate-950/60 p-4 relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-24 h-24 bg-yellow-500/5 blur-2xl pointer-events-none" />
-                      
-                      <div className="flex justify-between items-center border-b border-white/5 pb-2 mb-3">
-                        <span className="text-[8px] font-mono text-yellow-400 uppercase tracking-widest">🥇 CHAMPION SQUAD</span>
-                        <span className="text-[9px] text-slate-500 font-mono uppercase">ID: #{w.id.slice(-6)}</span>
-                      </div>
-
-                      <h4 className="text-md font-bold uppercase text-white font-mono leading-tight tracking-wide mb-1 flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-yellow-500" />
-                        {w.winner.teamName}
-                      </h4>
-
-                      <div className="flex flex-wrap gap-1.5 mb-3">
-                        {w.winner.members.map((m, i) => (
-                          <span key={i} className="text-[9px] font-mono text-slate-400 bg-white/5 border border-white/10 px-2 py-0.5 rounded">
-                            {m}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Project info */}
-                      <div className="space-y-1.5 border-t border-white/5 pt-3 font-mono text-xs">
-                        <div className="flex justify-between">
-                          <span className="text-slate-500 text-[9px] uppercase">PROJECT</span>
-                          <span className="text-slate-200 font-bold uppercase">{w.winner.projectName}</span>
+                    <div className="space-y-4">
+                      {/* Team Section */}
+                      <div>
+                        <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 font-mono">🏆 Winning Team</span>
+                        <div className="flex items-center gap-2 mb-2">
+                          <h4 className="text-lg font-black text-white uppercase tracking-wide font-mono">
+                            {w.winner.teamName}
+                          </h4>
                         </div>
-                        <p className="text-[10px] text-slate-400 leading-relaxed font-sans font-light mt-1">
+                        <div className="flex flex-wrap gap-1.5">
+                          {w.winner.members.map((m, i) => (
+                            <span key={i} className="text-[10px] font-medium text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
+                              {m}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Project Section */}
+                      <div className="pt-3 border-t border-white/5 space-y-2">
+                        <div>
+                          <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono font-bold">🚀 Winning Submission</span>
+                          <h5 className="text-sm font-bold uppercase text-white mt-1 font-mono">
+                            {w.winner.projectName}
+                          </h5>
+                        </div>
+                        <p className="text-xs text-slate-300 leading-relaxed font-sans font-light">
                           {w.winner.projectDescription}
                         </p>
 
                         {/* Project Links */}
-                        <div className="flex gap-3 pt-2 text-[10px] uppercase font-bold text-slate-500">
+                        <div className="flex gap-4 pt-2">
                           {w.winner.githubUrl && (
                             <a 
                               href={w.winner.githubUrl} 
                               target="_blank" 
                               rel="noreferrer" 
-                              className="text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1.5 normal-case font-mono"
+                              className="inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 font-bold tracking-wide font-mono"
                             >
-                              <span>📁</span> repository
+                              <span>📁</span> Source Code
                             </a>
                           )}
                           {w.winner.liveDemoUrl && (
@@ -342,9 +343,9 @@ const Winners = () => {
                               href={w.winner.liveDemoUrl} 
                               target="_blank" 
                               rel="noreferrer" 
-                              className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5 normal-case font-mono"
+                              className="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-bold tracking-wide font-mono"
                             >
-                              <span>⚡</span> live_demo
+                              <span>⚡</span> Live Demo
                             </a>
                           )}
                         </div>
@@ -353,15 +354,15 @@ const Winners = () => {
                   </div>
 
                   {/* Card bottom info */}
-                  <div className="mt-4 border-t border-white/5 pt-3.5 flex justify-between items-center text-[10px] font-mono text-slate-500">
+                  <div className="mt-6 border-t border-white/5 pt-4 flex justify-between items-center text-[10px] font-mono text-slate-500">
                     <div>
                       <span>FORMAT: </span>
-                      <span className="text-slate-350 font-bold uppercase">{w.mode}</span>
+                      <span className="text-slate-400 font-bold uppercase">{w.mode}</span>
                     </div>
                     {w.location && (
                       <div className="text-right">
                         <span>VENUE: </span>
-                        <span className="text-slate-350 font-bold uppercase">{w.location}</span>
+                        <span className="text-slate-400 font-bold uppercase">{w.location}</span>
                       </div>
                     )}
                   </div>
