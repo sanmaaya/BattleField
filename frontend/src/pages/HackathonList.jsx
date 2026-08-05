@@ -4,6 +4,7 @@ import API from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { STATIC_HACKATHONS } from '../services/staticData';
 
 const HackathonList = () => {
   const { user } = useAuth();
@@ -30,7 +31,24 @@ const HackathonList = () => {
         setHackathons(response.data.data);
       }
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to fetch hackathons list');
+      console.warn('API error fetching hackathons, falling back to static data:', err);
+      // Perform local filtering on STATIC_HACKATHONS
+      let filtered = [...STATIC_HACKATHONS];
+      if (search) {
+        const query = search.toLowerCase();
+        filtered = filtered.filter(h => 
+          h.title.toLowerCase().includes(query) || 
+          h.description.toLowerCase().includes(query) || 
+          h.theme.toLowerCase().includes(query)
+        );
+      }
+      if (status) {
+        filtered = filtered.filter(h => h.status === status);
+      }
+      if (mode) {
+        filtered = filtered.filter(h => h.mode === mode);
+      }
+      setHackathons(filtered);
     } finally {
       setLoading(false);
     }

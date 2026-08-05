@@ -4,6 +4,7 @@ import API from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { STATIC_HACKATHONS } from '../services/staticData';
 
 const HackathonDetails = () => {
   const { id } = useParams();
@@ -23,9 +24,39 @@ const HackathonDetails = () => {
   const [paymentType, setPaymentType] = useState(''); // 'Publishing' or 'Entry'
   const [payingTeamId, setPayingTeamId] = useState(null);
   const [paymentLoading, setPaymentLoading] = useState(false);
+  const [realDbId, setRealDbId] = useState(null);
 
   const fetchHackathonDetails = async () => {
     try {
+      // If static ID, bypass API and load from static array directly
+      if (id && id.startsWith('static-')) {
+        const staticH = STATIC_HACKATHONS.find(h => h._id === id);
+        if (staticH) {
+          setHackathon(staticH);
+          setLoading(false);
+          // Try to look up real DB ID by title in backend
+          try {
+            const res = await API.get('/hackathons', { params: { search: staticH.title } });
+            if (res.data.success && res.data.data?.length > 0) {
+              const dbMatch = res.data.data.find(h => h.title.toLowerCase() === staticH.title.toLowerCase());
+              if (dbMatch) {
+                setRealDbId(dbMatch._id);
+                // Fetch user teams if logged in
+                if (user) {
+                  const teamsRes = await API.get('/teams/my');
+                  if (teamsRes.data.success) {
+                    setMyTeams(teamsRes.data.data);
+                  }
+                }
+              }
+            }
+          } catch (e) {
+            console.warn('API error searching for matching db hackathon:', e);
+          }
+          return;
+        }
+      }
+
       const response = await API.get(`/hackathons/${id}`);
       if (response.data.success) {
         setHackathon(response.data.data);
@@ -38,7 +69,14 @@ const HackathonDetails = () => {
         }
       }
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to retrieve hackathon details');
+      // Fallback search in static array
+      const staticH = STATIC_HACKATHONS.find(h => h._id === id);
+      if (staticH) {
+        console.warn('API error fetching hackathon details, falling back to static data:', err);
+        setHackathon(staticH);
+      } else {
+        setError(err.response?.data?.error || 'Failed to retrieve hackathon details');
+      }
     } finally {
       setLoading(false);
     }
@@ -341,7 +379,7 @@ const HackathonDetails = () => {
           <div className="mt-8 pt-6 border-t border-white/5">
             {user ? (
               (() => {
-                const registeredTeam = myTeams.find((t) => t.hackathon?._id === id);
+                const registeredTeam = myTeams.find((t) => t.hackathon?._id === id || (realDbId && t.hackathon?._id === realDbId));
 
                 if (registeredTeam) {
                   const needsPayment = hackathon.entryFee > 0 && !registeredTeam.entryFeePaid;
@@ -460,7 +498,7 @@ const HackathonDetails = () => {
                           try {
                             const res = await API.post('/teams', {
                               name: newTeamName,
-                              hackathonId: id
+                              hackathonId: realDbId || id
                             });
                             if (res.data.success) {
                               setNewTeamName('');
