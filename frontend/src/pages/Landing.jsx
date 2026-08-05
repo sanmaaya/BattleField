@@ -642,7 +642,15 @@ const Landing = () => {
   const statsUpcoming  = enriched.filter(h => h._status === 'Upcoming').length;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white relative flex flex-col justify-between">
+    <div className="min-h-screen bg-slate-950 text-white relative flex flex-col justify-between overflow-x-hidden">
+      {/* Background Image with Radial Overlay */}
+      <div 
+        className="absolute top-0 left-0 w-full h-[800px] bg-cover bg-top bg-no-repeat opacity-15 pointer-events-none mix-blend-lighten"
+        style={{ backgroundImage: 'url("/hackathon_battlefield.png")' }}
+      />
+      <div className="absolute top-0 left-0 w-full h-[800px] bg-gradient-to-b from-transparent via-slate-950/70 to-slate-950 pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-[800px] bg-[radial-gradient(ellipse_at_top,transparent_20%,#020617_90%)] pointer-events-none" />
+
       {/* Background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[700px] bg-gradient-to-b from-indigo-500/8 via-purple-500/4 to-transparent blur-3xl pointer-events-none" />
       <div className="absolute top-60 right-0 w-96 h-96 bg-emerald-500/5 blur-3xl pointer-events-none" />
