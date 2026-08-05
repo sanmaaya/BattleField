@@ -256,43 +256,60 @@ const HackathonDetails = () => {
           </div>
         )}
 
-        <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-8 backdrop-blur-md shadow-2xl relative overflow-hidden">
-          <div className="scanline"></div>
+        <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-8 backdrop-blur-md shadow-2xl relative overflow-hidden z-10">
+          <div className="scanline" />
 
-          {/* Header */}
-          <div className="flex flex-col md:flex-row justify-between items-start gap-4 border-b border-white/5 pb-6 mb-8">
-            <div>
-              <span className="text-[10px] font-bold text-indigo-400 capitalize px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20 font-mono">
-                {hackathon.theme}
-              </span>
-              <h1 className="text-3xl font-black uppercase text-white mt-3 tracking-tight">
-                {hackathon.title}
-              </h1>
-              <p className="text-xs text-slate-500 mt-2 font-mono uppercase tracking-widest">
-                Organized by <strong className="text-slate-400">{hackathon.organizer?.name}</strong> // {hackathon.organizer?.email}
-              </p>
-            </div>
+          {/* Cyberpunk Visual Banner Artwork */}
+          <div className="relative h-48 w-full -mx-8 -mt-8 mb-8 bg-slate-900 border-b border-white/10 flex items-end p-6 overflow-hidden">
+            {/* Ambient Background Grid & Glows */}
+            <div 
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 mix-blend-lighten pointer-events-none"
+              style={{ backgroundImage: 'url("/hackathon_battlefield.png")' }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,transparent_30%,#020617_95%)] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-48 h-48 bg-indigo-500/10 blur-3xl pointer-events-none" />
             
-            <div className="flex flex-col items-end gap-2 self-stretch md:self-auto font-mono text-xs">
-              <span className={`text-[10px] font-bold px-3 py-1 rounded border capitalize ${
-                hackathon.status === 'Ongoing'
-                  ? 'border-green-500/30 bg-green-500/10 text-green-400'
-                  : hackathon.status === 'Upcoming'
-                  ? 'border-blue-500/30 bg-blue-500/10 text-blue-400'
-                  : 'border-slate-500/30 bg-slate-500/10 text-slate-400'
-              }`}>
-                {hackathon.status}
-              </span>
-              <span className={`text-[10px] font-bold ${hackathon.isRegistrationOpen ? 'text-green-400' : 'text-red-400'}`}>
-                {hackathon.isRegistrationOpen ? '● REGISTRATION_OPEN' : '○ REGISTRATION_CLOSED'}
-              </span>
+            <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end w-full gap-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[9px] font-mono uppercase tracking-widest mb-2.5">
+                  🛡️ TOURNAMENT_DOSSIER
+                </span>
+                <h1 className="text-3xl font-black uppercase text-white tracking-tight leading-none">
+                  {hackathon.title}
+                </h1>
+              </div>
+              <div className="flex flex-col items-end gap-1.5 self-stretch md:self-auto font-mono text-xs">
+                <span className={`text-[9px] font-bold px-3 py-1 rounded border capitalize ${
+                  hackathon.status === 'Ongoing'
+                    ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-400'
+                    : hackathon.status === 'Upcoming'
+                    ? 'border-yellow-500/30 bg-yellow-500/10 text-yellow-350'
+                    : 'border-slate-500/30 bg-slate-500/10 text-slate-400'
+                }`}>
+                  ● {hackathon.status === 'Ongoing' ? 'Live Active' : hackathon.status === 'Upcoming' ? 'Upcoming' : 'Concluded'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Organizer Info & Theme badge */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/5 pb-5 mb-6 font-mono text-[11px] text-slate-400">
+            <div className="flex items-center gap-2">
+              <span className="text-slate-600">ORGANIZED BY:</span>
+              <strong className="text-slate-300">{hackathon.organizer?.name || 'Battlefield Team'}</strong>
+              {hackathon.organizer?.email && <span className="text-slate-600">// {hackathon.organizer?.email}</span>}
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-slate-600">THEME:</span>
+              <span className="text-indigo-400 font-bold uppercase tracking-wider">{hackathon.theme}</span>
             </div>
           </div>
 
           {/* Description */}
           <div className="space-y-4 mb-8">
-            <h2 className="text-lg font-bold text-slate-200 uppercase tracking-widest font-mono">// ABOUT THE HACKATHON</h2>
-            <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">
+            <h2 className="text-xs font-bold text-slate-500 uppercase tracking-widest font-mono">// CORE OBJECTIVE</h2>
+            <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-wrap font-sans font-light">
               {hackathon.description}
             </p>
           </div>
