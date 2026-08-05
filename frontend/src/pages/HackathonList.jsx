@@ -14,7 +14,7 @@ const HackathonList = () => {
 
   // Filters State
   const [search, setSearch] = useState('');
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState('Ongoing');
   const [mode, setMode] = useState('');
 
   const fetchHackathons = async () => {

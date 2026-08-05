@@ -173,7 +173,7 @@ const Landing = () => {
   const [isFromAPI, setIsFromAPI] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const [activeTab, setActiveTab] = useState('all');
+  const [activeTab, setActiveTab] = useState('Ongoing');
   const [search, setSearch] = useState('');
   const [activeOverviewTab, setActiveOverviewTab] = useState('participant');
 
