@@ -21,6 +21,14 @@ const Header = () => {
         
         <nav className="flex items-center gap-6">
           <Link
+            to="/winners"
+            className={`text-xs font-bold transition-colors uppercase tracking-wider font-mono ${
+              location.pathname === '/winners' ? 'text-emerald-400' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            🏆 HALL OF FAME
+          </Link>
+          <Link
             to="/hackathons"
             className={`text-xs font-bold transition-colors uppercase tracking-wider font-mono ${
               location.pathname === '/hackathons' ? 'text-emerald-400' : 'text-slate-400 hover:text-white'

@@ -17,6 +17,7 @@ import JudgeDashboard from './pages/JudgeDashboard';
 import Leaderboard from './pages/Leaderboard';
 import AdminDashboard from './pages/AdminDashboard';
 import ParticipantProfile from './pages/ParticipantProfile';
+import Winners from './pages/Winners';
 
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
           {/* Public Hackathon catalog routes */}
           <Route path="/hackathons" element={<HackathonList />} />
           <Route path="/hackathons/:id" element={<HackathonDetails />} />
+          <Route path="/winners" element={<Winners />} />
           <Route path="/leaderboard/:hackathonId" element={<Leaderboard />} />
 
           {/* Protected Main routes */}
