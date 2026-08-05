@@ -50,6 +50,28 @@ const seed = async () => {
       role: 'Judge'
     });
 
+    const judge2 = await User.create({
+      name: 'Dr. Sarah Chen',
+      email: 'judge2@example.com',
+      password: 'password123',
+      role: 'Judge'
+    });
+
+    const judge3 = await User.create({
+      name: 'Prof. Marcus Wright',
+      email: 'judge3@example.com',
+      password: 'password123',
+      role: 'Judge'
+    });
+
+    const organizer2 = await User.create({
+      name: 'Tech Conference Host',
+      email: 'organizer2@example.com',
+      password: 'password123',
+      role: 'Organizer',
+      isApproved: true
+    });
+
     const alice = await User.create({
       name: 'Alice Participant',
       email: 'alice@example.com',
@@ -88,7 +110,7 @@ const seed = async () => {
       isRegistrationOpen: true,
       isDraft: false,
       publishingFeePaid: true,
-      judges: [judge._id] // Assign the judge
+      judges: [judge._id, judge2._id, judge3._id] // Assign all judges
     });
 
     const hackathon2 = await Hackathon.create({
@@ -105,7 +127,7 @@ const seed = async () => {
       isRegistrationOpen: true,
       isDraft: false,
       publishingFeePaid: true,
-      judges: [judge._id]
+      judges: [judge._id, judge2._id, judge3._id]
     });
 
     const hackathon3 = await Hackathon.create({
@@ -123,7 +145,7 @@ const seed = async () => {
       isRegistrationOpen: true,
       isDraft: false,
       publishingFeePaid: true,
-      judges: [judge._id]
+      judges: [judge._id, judge2._id, judge3._id]
     });
     console.log('Hackathons seeded successfully.');
 

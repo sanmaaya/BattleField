@@ -83,7 +83,7 @@ function App() {
             path="/judge"
             element={
               <ProtectedRoute allowedRoles={['Judge', 'Admin']}>
-                <JudgeDashboard />
+                <Dashboard />
               </ProtectedRoute>
             }
           />
