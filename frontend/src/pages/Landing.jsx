@@ -233,13 +233,14 @@ const Landing = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white relative flex flex-col justify-between overflow-x-hidden">
-      {/* Background Image with Radial Overlay */}
+      {/* Full-bleed Fixed Parallax Background Image */}
       <div 
-        className="absolute top-0 left-0 w-full h-[800px] bg-cover bg-top bg-no-repeat opacity-15 pointer-events-none mix-blend-lighten"
+        className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat opacity-10 pointer-events-none mix-blend-lighten z-0 bg-fixed"
         style={{ backgroundImage: 'url("/hackathon_battlefield.png")' }}
       />
-      <div className="absolute top-0 left-0 w-full h-[800px] bg-gradient-to-b from-transparent via-slate-950/70 to-slate-950 pointer-events-none" />
-      <div className="absolute top-0 left-0 w-full h-[800px] bg-[radial-gradient(ellipse_at_top,transparent_20%,#020617_90%)] pointer-events-none" />
+      {/* Dynamic scanlines & cyber grid overlay across the whole page height */}
+      <div className="fixed inset-0 w-full h-full bg-[linear-gradient(rgba(18,24,38,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(18,24,38,0.1)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none z-0" />
+      <div className="fixed inset-0 w-full h-full bg-[radial-gradient(circle_at_center,transparent_40%,#020617_95%)] pointer-events-none z-0" />
 
       {/* Background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[700px] bg-gradient-to-b from-indigo-500/8 via-purple-500/4 to-transparent blur-3xl pointer-events-none" />
