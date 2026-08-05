@@ -85,6 +85,17 @@ const HackCard = ({ h, isStatic }) => {
           {h.description}
         </p>
 
+        {/* Grand Prize */}
+        {h.grandPrize && (
+          <div className="mb-4 p-2.5 rounded-xl border border-yellow-500/20 bg-yellow-500/5 flex items-center gap-2">
+            <span className="text-yellow-400 text-xs">🏆</span>
+            <div>
+              <span className="block text-[8px] uppercase tracking-wider text-slate-500 font-mono">GRAND PRIZE</span>
+              <span className="text-xs font-bold text-yellow-350 font-mono">{h.grandPrize}</span>
+            </div>
+          </div>
+        )}
+
         {/* Problem statements preview */}
         {h.problemStatements?.length > 0 && (
           <div className="mb-4 space-y-1.5">

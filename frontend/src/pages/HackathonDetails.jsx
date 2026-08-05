@@ -297,56 +297,129 @@ const HackathonDetails = () => {
             </p>
           </div>
 
-          {/* Logistics grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-y border-white/5 py-8 my-8 font-mono text-xs">
-            <div className="space-y-4">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500">// KEY DATES</h3>
-              <div className="space-y-3">
+          {/* Creative Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8 z-10 relative">
+            
+            {/* CARD 1: 🏆 Prize Pool & Entry Fee */}
+            <div className="rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-yellow-500/10 pb-2">
+                <span className="text-[10px] font-bold text-yellow-400 font-mono uppercase tracking-widest">// PRIZES & ENTRY</span>
+                <span className="text-yellow-400">🏆</span>
+              </div>
+              <div className="space-y-1">
+                <span className="block text-[9px] uppercase tracking-wider text-slate-500 font-mono">GRAND PRIZE POOL</span>
+                <span className="text-2xl font-black text-white font-mono tracking-tight leading-tight block">
+                  {hackathon.grandPrize || '$5,000 USD Equivalent'}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 pt-2">
                 <div>
-                  <span className="text-slate-500 block text-[10px]">REGISTRATION DEADLINE</span>
-                  <span className="text-slate-200 font-bold">{formatDate(hackathon.registrationDeadline)}</span>
+                  <span className="block text-[9px] uppercase tracking-wider text-slate-500 font-mono">ENTRY FEE</span>
+                  <span className={`text-sm font-extrabold font-mono ${hackathon.entryFee ? 'text-yellow-400' : 'text-emerald-400'}`}>
+                    {hackathon.entryFee ? `₹${hackathon.entryFee}` : 'FREE ENTRY'}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px]">EVENT STARTS</span>
-                  <span className="text-slate-200 font-bold">{formatDate(hackathon.startDate)}</span>
-                </div>
-                <div>
-                  <span className="text-slate-500 block text-[10px]">EVENT ENDS</span>
-                  <span className="text-slate-200 font-bold">{formatDate(hackathon.endDate)}</span>
+                  <span className="block text-[9px] uppercase tracking-wider text-slate-500 font-mono">SPONSORS</span>
+                  <div className="flex flex-wrap gap-1 mt-1">
+                    {hackathon.sponsors?.length > 0 ? (
+                      hackathon.sponsors.map((s, idx) => (
+                        <span key={idx} className="text-[8px] font-mono text-slate-350 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">
+                          {s}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-[9px] text-slate-500 font-mono">Platform Sponsored</span>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500">// EVENT LOGISTICS</h3>
-              <div className="space-y-3">
+            {/* CARD 2: 📅 Timeline & Schedule */}
+            <div className="rounded-2xl border border-blue-500/20 bg-blue-500/5 p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-blue-500/10 pb-2">
+                <span className="text-[10px] font-bold text-blue-400 font-mono uppercase tracking-widest">// SCHEDULE & TIMELINE</span>
+                <span className="text-blue-400">📅</span>
+              </div>
+              <div className="space-y-3 font-mono text-xs">
                 <div>
-                  <span className="text-slate-500 block text-[10px]">MODE</span>
-                  <span className="text-slate-200 font-bold">{hackathon.mode}</span>
+                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider">REGISTRATION DEADLINE</span>
+                  <span className="text-white font-bold">{formatDate(hackathon.registrationDeadline)}</span>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <span className="text-slate-500 block text-[9px] uppercase tracking-wider">STARTS</span>
+                    <span className="text-slate-300 font-bold text-[11px]">{formatDate(hackathon.startDate)}</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block text-[9px] uppercase tracking-wider">ENDS</span>
+                    <span className="text-slate-300 font-bold text-[11px]">{formatDate(hackathon.endDate)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* CARD 3: 📍 Venue & Logistics */}
+            <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-emerald-500/10 pb-2">
+                <span className="text-[10px] font-bold text-emerald-400 font-mono uppercase tracking-widest">// PLACE & MODE</span>
+                <span className="text-emerald-400">📍</span>
+              </div>
+              <div className="space-y-3 font-mono text-xs">
+                <div>
+                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider">TOURNAMENT FORMAT</span>
+                  <span className="text-white font-bold uppercase tracking-wider text-sm flex items-center gap-1.5 mt-0.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    {hackathon.mode} Mode
+                  </span>
                 </div>
                 {hackathon.mode === 'Offline' && (
                   <div>
-                    <span className="text-slate-500 block text-[10px]">VENUE</span>
-                    <span className="text-slate-200 font-bold">{hackathon.location}</span>
+                    <span className="text-slate-500 block text-[9px] uppercase tracking-wider">VENUE LOCATION</span>
+                    <span className="text-slate-300 font-extrabold">{hackathon.location || 'Announced soon'}</span>
                   </div>
                 )}
+              </div>
+            </div>
+
+            {/* CARD 4: 👥 Squad capacity & Eligibility */}
+            <div className="rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-indigo-500/10 pb-2">
+                <span className="text-[10px] font-bold text-indigo-400 font-mono uppercase tracking-widest">// PEOPLE & SQUAD INFO</span>
+                <span className="text-indigo-400">👥</span>
+              </div>
+              <div className="grid grid-cols-2 gap-4 font-mono text-xs">
                 <div>
-                  <span className="text-slate-500 block text-[10px]">TEAM SIZE LIMITS</span>
-                  <span className="text-slate-200 font-bold">{hackathon.minTeamSize} to {hackathon.maxTeamSize} Members</span>
+                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider">SQUAD LIMITS</span>
+                  <span className="text-white font-extrabold text-sm">{hackathon.minTeamSize} to {hackathon.maxTeamSize} Members</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px]">ENTRY FEE</span>
-                  <span className={`font-bold ${hackathon.entryFee ? 'text-yellow-400' : 'text-green-400'}`}>
-                    {hackathon.entryFee ? `₹${hackathon.entryFee}` : 'FREE'}
+                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider">ELIGIBILITY</span>
+                  <span className="text-indigo-300 font-extrabold">
+                    {hackathon.eligibility?.collegeOnly ? 'College Only' : 'Open to All'}
                   </span>
                 </div>
               </div>
+              {hackathon.eligibility?.requiredSkills?.length > 0 && (
+                <div>
+                  <span className="text-slate-500 block text-[9px] uppercase tracking-wider font-mono">RECOMMENDED SKILLS</span>
+                  <div className="flex flex-wrap gap-1 mt-1">
+                    {hackathon.eligibility.requiredSkills.map((s, idx) => (
+                      <span key={idx} className="text-[9px] font-mono text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
+
           </div>
 
           {/* Judging Criteria */}
-          <div className="mb-8">
-            <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4 font-mono">// JUDGING CRITERIA</h3>
+          <div className="mb-8 border-t border-white/5 pt-6">
+            <h3 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-4 font-mono">// JUDGING CRITERIA & METRICS</h3>
             <div className="flex flex-wrap gap-2.5">
               {hackathon.judgingCriteria?.map((criterion, index) => (
                 <span key={index} className="text-xs bg-slate-900/50 text-indigo-300 border border-indigo-500/20 rounded-xl px-3 py-2 font-bold font-mono uppercase">

@@ -170,9 +170,19 @@ const HackathonList = () => {
                     {h.title}
                   </h3>
                   
-                  <p className="text-xs text-slate-400 line-clamp-3 mt-3 mb-6 leading-relaxed">
+                  <p className="text-xs text-slate-400 line-clamp-3 mt-3 mb-4 leading-relaxed">
                     {h.description}
                   </p>
+
+                  {h.grandPrize && (
+                    <div className="mb-4 p-2.5 rounded-xl border border-yellow-500/20 bg-yellow-500/5 flex items-center gap-2">
+                      <span className="text-yellow-400 text-xs">🏆</span>
+                      <div>
+                        <span className="block text-[8px] uppercase tracking-wider text-slate-500 font-mono">GRAND PRIZE</span>
+                        <span className="text-[11px] font-bold text-yellow-350 font-mono leading-none">{h.grandPrize}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="border-t border-white/10 pt-4 mt-4 space-y-2.5 font-mono text-xs">

@@ -13,6 +13,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['DevBoost Inc.', 'CodeCraft Labs'],
+    grandPrize: '$2,500 Cash + Pioneer NFT Badge',
     problemStatements: [
       { title: 'Smart City Dashboard', description: 'Build a real-time dashboard for city-wide IoT sensor data.' },
       { title: 'Accessibility Toolkit', description: 'Create tools that improve web accessibility for visually impaired users.' }
@@ -31,6 +32,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['NeuralNest', 'DataPulse Analytics'],
+    grandPrize: '$5,000 NVIDIA API Credits + RTX 4090 GPU',
     problemStatements: [
       { title: 'Medical Image Segmentation', description: 'Detect anomalies in chest X-ray scans using deep learning.' },
       { title: 'Fake News Classifier', description: 'Build an NLP model to classify news articles as real or fake.' }
@@ -51,6 +53,7 @@ export const STATIC_HACKATHONS = [
     isRegistrationOpen: false,
     sponsors: ['BlockChainX', 'PaySpark'],
     entryFee: 500,
+    grandPrize: '₹3,00,000 INR + BlockChainX Incubator Access',
     problemStatements: [
       { title: 'UPI Fraud Detection', description: 'Build a real-time system to detect fraudulent UPI transactions.' },
       { title: 'Micro-lending Platform', description: 'Create a platform to connect rural borrowers with lenders.' }
@@ -69,6 +72,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['EcoVerse Foundation', 'Green API'],
+    grandPrize: '$3,500 Carbon Offset Fund Donation in Team Name',
     problemStatements: [
       { title: 'Carbon Tracker App', description: 'Build a mobile-first app to track and offset personal carbon emissions.' },
       { title: 'Smart Waste Sorting', description: 'Use computer vision to automate household waste classification.' }
@@ -87,6 +91,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['SecureShield Corp', 'VaultNet'],
+    grandPrize: '$4,000 Bug Bounty Vouchers + OSCP Exam Vouchers',
     problemStatements: [
       { title: 'Zero-Day Simulator', description: 'Simulate and patch a zero-day vulnerability in a given web app.' },
       { title: 'Phishing Detector', description: 'Develop a browser extension that detects phishing URLs in real time.' }
@@ -106,6 +111,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['MedLogic', 'CareAI Labs'],
+    grandPrize: '₹4,50,000 INR + 1 Year MedLogic Cloud Hosting',
     problemStatements: [
       { title: 'Remote Patient Monitor', description: 'Build a wearable-integrated dashboard for real-time patient vitals.' },
       { title: 'Symptom Checker Bot', description: 'Create an LLM-powered chatbot for preliminary symptom analysis.' }
@@ -124,6 +130,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['LearnSpark', 'EduTech Global'],
+    grandPrize: '$3,000 EdTech Accelerator Grant',
     problemStatements: [
       { title: 'Adaptive Quiz Engine', description: 'Build an AI-powered quiz system that adapts difficulty to the student.' },
       { title: 'Peer Mentorship App', description: 'Design a platform connecting college students with industry mentors.' }
@@ -142,6 +149,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['ChainLabs', 'EtherBuild'],
+    grandPrize: '2.5 ETH + ChainLabs Mentorship Program',
     problemStatements: [
       { title: 'Decentralized Identity', description: 'Build a self-sovereign identity system using blockchain.' },
       { title: 'DAO Voting Platform', description: 'Create a transparent, tamper-proof DAO voting mechanism.' }
@@ -162,6 +170,7 @@ export const STATIC_HACKATHONS = [
     isRegistrationOpen: false,
     sponsors: ['BotForge', 'SiliconWave'],
     entryFee: 1000,
+    grandPrize: '₹5,00,000 INR + RoboKit Pro hardware packages',
     problemStatements: [
       { title: 'Warehouse Bot', description: 'Program a bot to autonomously sort and shelve packages in a warehouse sim.' },
       { title: 'Swarm Coordination', description: 'Demonstrate emergent swarm behavior for search-and-rescue scenarios.' }
@@ -180,6 +189,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['TechArena Corp', 'HackVerse Foundation', 'DevBoost Inc.'],
+    grandPrize: '$10,000 USD Cash + Battlefield Champions trophy',
     problemStatements: [
       { title: 'AI Agent Marketplace', description: 'Build a marketplace where users can discover and deploy AI agents.' },
       { title: 'Unified Auth SDK', description: 'Create a single SDK for multi-provider SSO and biometric login.' }
@@ -199,6 +209,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['BootstrapAI', 'StartKit Labs'],
+    grandPrize: '$5,000 AWS Credits + BootstrapAI Incubation',
     problemStatements: [
       { title: 'Personal Finance Bot', description: 'AI bot that categorizes expenses and suggests savings goals.' },
       { title: 'Event Discovery App', description: 'Hyperlocal event aggregator with personalized recommendations.' }
@@ -218,6 +229,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['KisanTech', 'FarmAI Foundation'],
+    grandPrize: '₹3,50,000 INR + FarmAI Smart Device Kits',
     problemStatements: [
       { title: 'Crop Disease Detector', description: 'Identify plant diseases from leaf images using transfer learning.' },
       { title: 'Yield Predictor', description: 'Predict farm yield using satellite data and weather APIs.' }
@@ -236,6 +248,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['QuantumWave', 'IBMq Partner'],
+    grandPrize: '$6,000 Cash + Access to IBM Quantum Computations',
     problemStatements: [
       { title: 'Quantum Route Optimizer', description: 'Use QAOA to solve vehicle routing on a quantum simulator.' },
       { title: 'Quantum Sentiment Model', description: 'Implement a quantum-classical hybrid NLP model.' }
@@ -254,6 +267,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['ISRO Partners', 'OrbitalData Inc.'],
+    grandPrize: '$8,000 Cash + Satellite Access Time Allocation',
     problemStatements: [
       { title: 'Debris Avoidance System', description: 'Model and detect near-miss events using TLE orbital data.' },
       { title: 'Flood Mapping Tool', description: 'Use Sentinel-2 imagery to map flood-affected regions in real time.' }
@@ -272,6 +286,7 @@ export const STATIC_HACKATHONS = [
     status: 'Completed',
     isRegistrationOpen: false,
     sponsors: ['AppForge', 'MobileFirst Labs'],
+    grandPrize: '$4,000 USD + Google Play & App Store Publishing packages',
     problemStatements: [
       { title: 'Offline-First Fitness App', description: 'Build a fitness tracker that works fully offline with background sync.' },
       { title: 'AR Navigation App', description: 'Implement indoor AR navigation using phone camera and sensors.' }
@@ -291,6 +306,7 @@ export const STATIC_HACKATHONS = [
     status: 'Ongoing',
     isRegistrationOpen: true,
     sponsors: ['NeuralNest', 'DataPulse Analytics', 'TechArena Corp'],
+    grandPrize: '$15,000 USD + H100 GPU Hosting for 6 Months',
     problemStatements: [
       { title: 'Multi-Agent Orchestrator', description: 'Build a system where multiple LLM agents collaborate to solve complex tasks.' },
       { title: 'RAG Knowledge Base', description: 'Create a production-ready RAG pipeline over a large document corpus.' }
@@ -309,6 +325,7 @@ export const STATIC_HACKATHONS = [
     status: 'Ongoing',
     isRegistrationOpen: true,
     sponsors: ['SecureShield Corp', 'VaultNet', 'CipherX'],
+    grandPrize: '$12,000 USD + SecureShield security consulting contract',
     problemStatements: [
       { title: 'API Rate Limit Bypass', description: 'Find and patch a rate-limit bypass in a provided REST API.' },
       { title: 'Malware Sandbox', description: 'Build a safe execution environment to analyze malware behavior.' }
@@ -328,6 +345,7 @@ export const STATIC_HACKATHONS = [
     status: 'Ongoing',
     isRegistrationOpen: true,
     sponsors: ['EcoVerse Foundation', 'GreenAPI', 'ChainLabs'],
+    grandPrize: '$10,000 USD + GreenAPI platform credits',
     problemStatements: [
       { title: 'Carbon Offset Marketplace', description: 'Build a Web3 marketplace for verified carbon offset credits.' },
       { title: 'Green CDN Monitor', description: 'Track and reduce the carbon cost of CDN asset delivery.' }
@@ -347,6 +365,7 @@ export const STATIC_HACKATHONS = [
     status: 'Upcoming',
     isRegistrationOpen: true,
     sponsors: ['MedLogic', 'CareAI Labs', 'BioData Corp'],
+    grandPrize: '$18,000 USD + MedLogic incubation program opportunity',
     problemStatements: [
       { title: 'Clinical Note Summarizer', description: 'Summarize long clinical notes into structured patient summaries using LLMs.' },
       { title: 'Drug Interaction Checker', description: 'Build an AI model to flag dangerous drug-drug interactions.' }
@@ -365,6 +384,7 @@ export const STATIC_HACKATHONS = [
     status: 'Upcoming',
     isRegistrationOpen: true,
     sponsors: ['CloudNova', 'K8sFusion', 'PipelineAI'],
+    grandPrize: '$10,000 USD + 1 Year Free K8sFusion Cluster Support',
     problemStatements: [
       { title: 'Self-Healing Infra', description: 'Build a Kubernetes operator that auto-remediates pod failures.' },
       { title: 'Cost Optimizer Bot', description: 'Create a bot that analyzes cloud bills and recommends cost-saving actions.' }
@@ -383,6 +403,7 @@ export const STATIC_HACKATHONS = [
     status: 'Upcoming',
     isRegistrationOpen: true,
     sponsors: ['TechArena Corp', 'HackVerse Foundation', 'NeuralNest', 'DevBoost Inc.'],
+    grandPrize: '$25,000 USD Cash + Elite Champions Pass',
     problemStatements: [
       { title: 'Autonomous Code Review Bot', description: 'An AI agent that reviews PRs, suggests fixes, and enforces style guides.' },
       { title: 'Unified Observability Platform', description: 'Aggregate logs, metrics, and traces from microservices into one UI.' }
@@ -393,7 +414,7 @@ export const STATIC_HACKATHONS = [
     title: 'AR/VR Frontier Hack 2027',
     description: 'Spatial computing is here — build immersive AR experiences, VR workspaces, and mixed-reality games.',
     theme: 'AR / VR',
-    mode: 'Hybrid',
+    mode: 'Offline',
     location: 'Hyderabad, India',
     startDate: '2027-02-14T09:00:00Z',
     endDate: '2027-02-17T18:00:00Z',
@@ -402,6 +423,7 @@ export const STATIC_HACKATHONS = [
     status: 'Upcoming',
     isRegistrationOpen: true,
     sponsors: ['MetaForge Labs', 'SpatialAI'],
+    grandPrize: '₹10,000,000 INR + MetaQuest 3 Developer Edition headsets',
     problemStatements: [
       { title: 'Virtual Classroom', description: 'Build a VR-based classroom with real-time collaboration tools.' },
       { title: 'AR Navigation Layer', description: 'Design an AR overlay for real-world pedestrian navigation.' }

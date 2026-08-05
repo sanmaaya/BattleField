@@ -65,6 +65,10 @@ const hackathonSchema = new mongoose.Schema(
       type: Number,
       default: 0 // Free by default, otherwise specified
     },
+    grandPrize: {
+      type: String,
+      default: ''
+    },
     banner: {
       type: String,
       default: ''
